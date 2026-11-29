@@ -12,5 +12,7 @@
     "migrations-append-only": "block",
     "release-integrity": "block",
     "tests-with-change": "block"
-  }
+  },
+  "status": "active",
+  "owner": "@odykyi"
 }
