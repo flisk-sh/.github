@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Question or idea
-    url: https://github.com/flisk-sh/flisk/discussions
+    url: https://github.com/flisk-sh/flisk-cli/discussions
     about: Not sure it deserves an issue? Ask in Discussions.
   - name: Chat on Discord
     url: https://discord.gg/qMu5Xn8Kaq
