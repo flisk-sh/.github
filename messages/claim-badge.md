@@ -6,7 +6,7 @@ change the wording: the next merged PR uses it, no change in flisk needed.
 Placeholders, filled in by the bot:
   {{lockedBadge}}    the locked Founding/Contributor badge image, linked to Discord
   {{badgeName}}      Founding Contributor, or Flisk Contributor once the 100 seats are gone
-  {{repoUrl}}        https://github.com/flisk-sh/flisk
+  {{repoUrl}}        https://github.com/flisk-sh/flisk-cli
   {{orgUrl}}         https://github.com/flisk-sh
   {{discordInvite}}  the permanent Discord invite
   {{xPostUrl}}       an X compose link with a ready post about the merged PR (PR link included)

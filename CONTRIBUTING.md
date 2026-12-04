@@ -1,6 +1,6 @@
 # Contributing to Flisk projects
 
-Thanks for helping. This guide applies to every repository in the [flisk-sh](https://github.com/flisk-sh) organization that does not have its own `CONTRIBUTING.md`. The main CLI has a longer guide: [flisk-sh/flisk CONTRIBUTING](https://github.com/flisk-sh/flisk/blob/main/.github/CONTRIBUTING.md).
+Thanks for helping. This guide applies to every repository in the [flisk-sh](https://github.com/flisk-sh) organization that does not have its own `CONTRIBUTING.md`. The main CLI has a longer guide: [flisk-sh/flisk CONTRIBUTING](https://github.com/flisk-sh/flisk-cli/blob/main/.github/CONTRIBUTING.md).
 
 ## Before you start
 

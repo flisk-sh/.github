@@ -65,7 +65,7 @@ jobs:
             const vars = {
               lockedBadge: `[![${badgeName} badge, locked](${lockedBadgeUrl})](${discordInvite})`,
               badgeName,
-              repoUrl: `https://github.com/${org}/flisk`,
+              repoUrl: `https://github.com/${org}/flisk-cli`,
               orgUrl: `https://github.com/${org}`,
               discordInvite,
               // The contributor's own post, so the link to their PR is welcome here.
