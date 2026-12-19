@@ -1,15 +1,11 @@
 # Releases a single-action repository when the code its users run changed: the next version is stamped into a commit
 # that only the new tag points at, the tests run on it, and the tag and GitHub release are created. A listed action's
 # Marketplace page follows the latest release by itself. Only the calling repository's GITHUB_TOKEN is used.
+# Callers use @main (the org's own workflows are trusted by GEL's pinned-actions), so no pin ever needs moving.
 name: Release an action (reusable)
 
 on:
   workflow_call:
-    inputs:
-      scripts_ref:
-        description: Commit of flisk-sh/.github to read scripts/action-auto-release.mjs from; the one this file is pinned to
-        type: string
-        required: true
 
 permissions:
   contents: read
@@ -33,8 +29,9 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: flisk-sh/.github
-          ref: ${{ inputs.scripts_ref }}
+          # The commit of this workflow file itself, so the script always matches it.
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: .flisk-release
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
