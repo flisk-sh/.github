@@ -59,7 +59,8 @@ export function decide({ tags, toolVersion, changed, subjects, bodies }) {
   return { release: true, version: next.join("."), previous: last, reason: `changed since ${last}` };
 }
 
-const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
+// git comes from the runner's PATH, as every workflow step already assumes.
+const git = (...args) => execFileSync("git", args, { encoding: "utf8" }); // NOSONAR
 
 export function analyzerFile(dir = ".") {
   const files = readdirSync(dir).filter((f) => /_analyze\.py$/.test(f));
