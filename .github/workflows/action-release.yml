@@ -1,0 +1,72 @@
+# Releases a single-action repository when the code its users run changed: the next version is stamped into a commit
+# that only the new tag points at, the tests run on it, and the tag and GitHub release are created. A listed action's
+# Marketplace page follows the latest release by itself. Only the calling repository's GITHUB_TOKEN is used.
+name: Release an action (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      scripts_ref:
+        description: Commit of flisk-sh/.github to read scripts/action-auto-release.mjs from; the one this file is pinned to
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: 🚀 Release if users' code changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: action-release-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      # The default branch's newest commit, not the triggering one: a queued run then sees what an earlier one released.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: flisk-sh/.github
+          ref: ${{ inputs.scripts_ref }}
+          path: .flisk-release
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Plan
+        id: plan
+        run: |
+          set -euo pipefail
+          mv .flisk-release "$RUNNER_TEMP/flisk-release"
+          plan=$(node "$RUNNER_TEMP/flisk-release/scripts/action-auto-release.mjs" plan)
+          echo "$plan"
+          echo "release=$(jq -r .release <<<"$plan")" >> "$GITHUB_OUTPUT"
+          echo "version=$(jq -r '.version // ""' <<<"$plan")" >> "$GITHUB_OUTPUT"
+      - name: Stamp the version and run the tests
+        if: steps.plan.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          set -euo pipefail
+          node "$RUNNER_TEMP/flisk-release/scripts/action-auto-release.mjs" stamp "$VERSION"
+          python3 -m unittest discover -s tests -t . -v
+      - name: Tag and release
+        if: steps.plan.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || git commit -qam "chore(release): v$VERSION"
+          git tag -a "v$VERSION" -m "v$VERSION"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v$VERSION"
+          gh release create "v$VERSION" --verify-tag --title "v$VERSION" --generate-notes
