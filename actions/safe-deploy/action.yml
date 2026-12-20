@@ -10,8 +10,8 @@ inputs:
   checks:
     description: >-
       One check per line: "<path> <status> [text]". With status 200 the page must contain the text and its own scripts and
-      stylesheets must load. With a 3xx status the text is what the Location header starts with.
-    default: "/ 200"
+      stylesheets must load. With a 3xx status the text is what the Location header starts with. Empty means url answers 200.
+    default: ""
   deploy:
     description: Shell commands that deploy
     default: npx --yes wrangler@4 deploy

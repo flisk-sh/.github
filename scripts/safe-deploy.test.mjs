@@ -128,3 +128,18 @@ test("check lines are parsed, and a bad one is refused", () => {
   ]);
   assert.throws(() => parseChecks("health 200"), /bad check line/);
 });
+
+test("without checks the address itself must answer 200, path included", async () => {
+  const asked = [];
+  const code = await safeDeploy(
+    { url: "https://site.example/health", deploy: "ship it" },
+    {
+      run: (argv) => ({ code: argv.includes("status") ? 1 : 0, stdout: "" }),
+      fetchImpl: async (url) => (asked.push(url), new Response("ok")),
+      sleep: async () => {},
+      log: () => {},
+    },
+  );
+  assert.equal(code, 0);
+  assert.deepEqual([...new Set(asked)], ["https://site.example/health"]);
+});

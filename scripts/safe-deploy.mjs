@@ -100,10 +100,11 @@ function liveVersion(wrangler, run) {
 
 // Returns the exit code of the whole deploy: 0 the new version is live and works (or a drill passed), 1 anything else.
 export async function safeDeploy(
-  { url, checks = "/ 200", deploy, wrangler = "npx --yes wrangler@4", drill = false, commit = "" },
+  { url, checks = "", deploy, wrangler = "npx --yes wrangler@4", drill = false, commit = "" },
   { run, fetchImpl = fetch, sleep, log = console.log, summary = () => {} },
 ) {
-  const list = parseChecks(checks);
+  const { pathname, search } = new URL(url);
+  const list = parseChecks(checks.trim() || `${pathname}${search} 200`);
   const tool = wrangler.trim().split(/\s+/);
   const look = (attempts) => check(url, list, { fetchImpl, attempts, sleep, log });
   const end = (code, message, level) => {

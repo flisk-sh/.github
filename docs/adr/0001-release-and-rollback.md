@@ -36,6 +36,10 @@ A check in a job of its own can report a bad deploy, but cannot undo it.
 
 ## Using it
 
+A Worker with nothing special calls [`deploy-worker.yml`](../../.github/workflows/deploy-worker.yml), which tests, brings
+D1 up to date and then runs this action. A repository whose deploy job needs an `environment` or steps of its own uses the
+action inside that job:
+
 ```yaml
       - uses: flisk-sh/.github/actions/safe-deploy@main
         with:
@@ -54,8 +58,8 @@ A check in a job of its own can report a bad deploy, but cannot undo it.
 
 ## Considered options
 
-- **A reusable workflow** (`workflow_call`). Rejected: a caller cannot set `environment` on it, the token would cross a
-  second file, and each repository's steps before and after the deploy would need inputs of their own.
+- **Only a reusable workflow** (`workflow_call`). Rejected as the sole way: a caller cannot set `environment` on it and each
+  repository's own steps would need inputs. `deploy-worker.yml` stays for the simple case and uses the action.
 - **A rollback job after `deploy-health.yml`.** Rejected: the version to return to must be read before the deploy, and the
   second job would need the token too.
 - **Gradual deployments** (send a small share of traffic first). Rejected for now: these sites have too little traffic for a
