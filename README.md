@@ -13,3 +13,5 @@ Contact: [hello@flisk.sh](mailto:hello@flisk.sh)
 ## Releasing single-action repositories
 
 [`action-release.yml`](.github/workflows/action-release.yml) releases a repository that holds one GitHub Action (codeql-goose, codeql-lobster, codeql-rattle) when its `*_analyze.py` or `action.yml` changed since the last `vX.Y.Z` tag. It stamps the next version (from the conventional commits since that tag) into a commit that only the new tag points at, runs the tests, and creates the tag and release with the repository's own `GITHUB_TOKEN`. A listed action's Marketplace page follows the latest release by itself. Raise `TOOL_VERSION` by hand to choose a bigger version. Call it at `@main`, so fixes reach every caller with nothing to re-pin; the script is read from the same commit as the workflow.
+
+[`actions/safe-deploy`](actions/safe-deploy/action.yml) deploys a Cloudflare Worker, checks the live site and rolls back by itself when the deploy broke it. Add the [Flisk deploy starter](workflow-templates/flisk-deploy.yml). How releases and rollbacks work, and why: [ADR-0001](docs/adr/0001-release-and-rollback.md).

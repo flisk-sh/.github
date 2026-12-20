@@ -1,0 +1,36 @@
+# Deploys a Cloudflare Worker and undoes the deploy by itself when it broke the site.
+# Why it is an action and not a reusable workflow: docs/adr/0001-release-and-rollback.md
+name: Safe deploy
+description: Check the live site, deploy, check again, and roll back when the deploy broke it.
+
+inputs:
+  url:
+    description: The live site, such as https://example.flisk.si
+    required: true
+  checks:
+    description: >-
+      One check per line: "<path> <status> [text]". With status 200 the page must contain the text and its own scripts and
+      stylesheets must load. With a 3xx status the text is what the Location header starts with.
+    default: "/ 200"
+  deploy:
+    description: Shell commands that deploy
+    default: npx --yes wrangler@4 deploy
+  wrangler:
+    description: How to run Wrangler (used to note the live version and to roll back)
+    default: npx --yes wrangler@4
+  drill:
+    description: "'true' rehearses a rollback: deploy, then roll back as if the checks had failed"
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Deploy, check and roll back if broken
+      shell: bash
+      env:
+        SAFE_URL: ${{ inputs.url }}
+        SAFE_CHECKS: ${{ inputs.checks }}
+        SAFE_DEPLOY: ${{ inputs.deploy }}
+        SAFE_WRANGLER: ${{ inputs.wrangler }}
+        SAFE_DRILL: ${{ inputs.drill }}
+      run: node "$GITHUB_ACTION_PATH/../../scripts/safe-deploy.mjs"

@@ -1,0 +1,6 @@
+{
+  "name": "Flisk deploy with rollback",
+  "description": "Deploy a Cloudflare Worker, check the live site and roll back by itself when the deploy broke it.",
+  "iconName": "octicon rocket",
+  "categories": ["Deployment"]
+}
