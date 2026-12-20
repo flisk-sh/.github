@@ -14,7 +14,7 @@ export function parseChecks(text) {
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith("#"))
     .map((line) => {
-      const [, path, status, expected = ""] = line.match(/^(\/\S*)\s+(\d{3})(?:\s+(.+))?$/) ?? [];
+      const [, path, status, expected = ""] = line.match(/^(\/\S*)\s+(\d{3})(?:\s+(\S.*))?$/) ?? [];
       if (!path) throw new Error(`bad check line, want "<path> <status> [text]": ${line}`);
       return { path, status: Number(status), text: expected };
     });
