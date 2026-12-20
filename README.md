@@ -12,7 +12,7 @@ Contact: [hello@flisk.sh](mailto:hello@flisk.sh)
 
 ## Deploying a Worker
 
-[`deploy-worker.yml`](.github/workflows/deploy-worker.yml) deploys a Cloudflare Worker after every merge: it runs `bun test`, brings the D1 database up to date ([`scripts/d1-apply.mjs`](scripts/d1-apply.mjs)), deploys and checks that the live address answers, and rolls back when the deploy broke it. A repo needs only the short caller shown at the top of that file; [flisk-sh/secrets](https://github.com/flisk-sh/secrets/blob/main/AGENTS.md) then finds it and supplies the deploy token by itself.
+[`deploy-worker.yml`](.github/workflows/deploy-worker.yml) deploys a Cloudflare Worker after every merge: it runs `bun test`, brings the D1 database up to date ([`scripts/d1-apply.mjs`](scripts/d1-apply.mjs)), deploys and checks that the live address answers, and rolls back when the deploy broke it. A repo needs only the short caller shown at the top of that file; [flisk-sh/secrets](https://github.com/flisk-sh/secrets/blob/main/AGENTS.md) then finds it and supplies the deploy token by itself. Why it is built this way: [ADR-0001](docs/adr/0001-release-and-rollback.md), [ADR-0002](docs/adr/0002-worker-deploys.md).
 
 ## Releasing single-action repositories
 
