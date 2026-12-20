@@ -3,6 +3,7 @@
 //   migrations/   `wrangler d1 migrations apply`, which runs each file once.
 // Then the live database must hold every table, column and index of a fresh database built from the same files.
 // schema.sql cannot add a column to a table that already exists: put that change in migrations/.
+// Run in the repository root, with BUNX set to the full path of bunx.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -43,7 +44,7 @@ export function bringUpToDate({ d1, binding = "DB", schema, migrations, log = co
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const local = mkdtempSync(join(tmpdir(), "d1-"));
   const d1 = (where, args) =>
-    execFileSync("bunx", ["wrangler@4", "d1", ...args, ...(where === "local" ? ["--local", `--persist-to=${local}`] : ["--remote"])], {
+    execFileSync(process.env.BUNX, ["wrangler@4", "d1", ...args, ...(where === "local" ? ["--local", `--persist-to=${local}`] : ["--remote"])], {
       encoding: "utf8",
       env: { ...process.env, CI: "true", WRANGLER_HIDE_BANNER: "true" },
       stdio: ["ignore", "pipe", "inherit"],

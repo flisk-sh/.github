@@ -73,7 +73,7 @@ jobs:
       - name: Test
         run: bun test
       - name: Bring the database up to date
-        run: node "$RUNNER_TEMP/flisk-deploy/scripts/d1-apply.mjs"
+        run: BUNX="$(command -v bunx)" node "$RUNNER_TEMP/flisk-deploy/scripts/d1-apply.mjs"
       - name: Deploy the Worker
         run: |
           for i in 1 2 3; do bunx wrangler@4 deploy && exit 0; sleep $((i * 20)); done
