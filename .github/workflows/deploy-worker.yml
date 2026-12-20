@@ -28,6 +28,18 @@ on:
         description: What "works" means, one "<path> <status> [text]" per line (see actions/safe-deploy). Empty means url answers 200.
         type: string
         default: ""
+      directory:
+        description: Folder with the Wrangler config. Install and tests still run at the repository root.
+        type: string
+        default: "."
+      build:
+        description: Command run at the repository root before the deploy, for a Wrangler config with no [build] of its own
+        type: string
+        default: ""
+      database:
+        description: Apply schema.sql and migrations/ before the deploy. False for a database that a person updates.
+        type: boolean
+        default: true
       drill:
         description: Rehearse a rollback (deploy, then roll back)
         type: boolean
@@ -58,7 +70,7 @@ jobs:
     # A repository where outsiders can write keeps the token in an environment only main can use (ADR-0002).
     environment: ${{ inputs.environment }}
     concurrency:
-      group: deploy-worker-${{ github.repository }}
+      group: deploy-worker-${{ github.repository }}-${{ inputs.directory }}
       cancel-in-progress: false
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -85,15 +97,33 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: ${{ inputs.bun_version }}
+      - name: Install
+        run: |
+          if [ -f bun.lock ] || [ -f bun.lockb ]; then bun install --frozen-lockfile --ignore-scripts
+          elif [ -f package.json ]; then bun install --no-save --ignore-scripts
+          fi
+      # The repository's own test script, else every test file. A repository with neither has nothing to run.
       - name: Test
-        run: bun test
+        run: |
+          if [ -f package.json ] && jq -e '.scripts.test' package.json > /dev/null; then bun run test
+          elif [ -n "$(git ls-files | grep -E '[._](test|spec)\.[cm]?[jt]sx?$' | head -1)" ]; then bun test
+          else echo "::warning::No tests in this repository: only the live check protects this deploy"
+          fi
+      - name: Build
+        if: inputs.build != ''
+        env:
+          BUILD: ${{ inputs.build }}
+        run: bash -eo pipefail -c "$BUILD"
       - name: Bring the database up to date
+        if: inputs.database
+        working-directory: ${{ inputs.directory }}
         run: BUNX="$(command -v bunx)" node "$RUNNER_TEMP/flisk-deploy/scripts/d1-apply.mjs"
       - name: Deploy, check the live address and roll back if broken
         uses: flisk-sh/.github/actions/safe-deploy@main
         with:
           url: ${{ inputs.url }}
           checks: ${{ inputs.checks }}
+          working-directory: ${{ inputs.directory }}
           wrangler: bunx wrangler@4
           deploy: |
             for i in 1 2 3; do bunx wrangler@4 deploy && exit 0; sleep $((i * 20)); done
