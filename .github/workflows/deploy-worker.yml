@@ -36,6 +36,10 @@ on:
         description: Command run at the repository root before the deploy, for a Wrangler config with no [build] of its own
         type: string
         default: ""
+      test:
+        description: Command that tests what this call deploys, for a repository whose other tests need their own setup. Empty runs the repository's tests.
+        type: string
+        default: ""
       database:
         description: Apply schema.sql and migrations/ before the deploy. False for a database that a person updates.
         type: boolean
@@ -104,8 +108,11 @@ jobs:
           fi
       # The repository's own test script, else every test file. A repository with neither has nothing to run.
       - name: Test
+        env:
+          TEST: ${{ inputs.test }}
         run: |
-          if [ -f package.json ] && jq -e '.scripts.test' package.json > /dev/null; then bun run test
+          if [ -n "$TEST" ]; then bash -eo pipefail -c "$TEST"
+          elif [ -f package.json ] && jq -e '.scripts.test' package.json > /dev/null; then bun run test
           elif [ -n "$(git ls-files | grep -E '[._](test|spec)\.[cm]?[jt]sx?$' | head -1)" ]; then bun test
           else echo "::warning::No tests in this repository: only the live check protects this deploy"
           fi
