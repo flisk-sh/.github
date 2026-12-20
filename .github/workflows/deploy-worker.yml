@@ -1,4 +1,5 @@
-# Deploys a Cloudflare Worker after a merge: tests, database, deploy, then a look at the live address. A commit that fails
+# Deploys a Cloudflare Worker after a merge: tests, database, then actions/safe-deploy, which deploys, checks the live address and
+# rolls back when the deploy broke it (docs/adr/0001-release-and-rollback.md). A commit that fails
 # the tests or needs a database change nothing can apply is never deployed. CLOUDFLARE_API_TOKEN is made and replaced by
 # flisk-sh/secrets; CLOUDFLARE_ACCOUNT_ID is an organization secret. Database rules: scripts/d1-apply.mjs.
 #
@@ -23,6 +24,14 @@ on:
         description: Live address that must answer 200 after the deploy
         type: string
         required: true
+      checks:
+        description: What "works" means, one "<path> <status> [text]" per line (see actions/safe-deploy). Empty means url answers 200.
+        type: string
+        default: ""
+      drill:
+        description: Rehearse a rollback (deploy, then roll back)
+        type: boolean
+        default: false
       bun_version:
         type: string
         default: "1.4.3"
@@ -74,16 +83,13 @@ jobs:
         run: bun test
       - name: Bring the database up to date
         run: BUNX="$(command -v bunx)" node "$RUNNER_TEMP/flisk-deploy/scripts/d1-apply.mjs"
-      - name: Deploy the Worker
-        run: |
-          for i in 1 2 3; do bunx wrangler@4 deploy && exit 0; sleep $((i * 20)); done
-          exit 1
-      - name: The live site answers
-        env:
-          URL: ${{ inputs.url }}
-        run: |
-          for _ in 1 2 3 4 5 6; do
-            code=$(curl --proto '=https' --tlsv1.2 -s -o /dev/null -w '%{http_code}' "$URL") && [ "$code" = 200 ] && { echo "$URL: 200"; exit 0; }
-            sleep 5
-          done
-          echo "::error::$URL did not answer 200 after the deploy"; exit 1
+      - name: Deploy, check the live address and roll back if broken
+        uses: flisk-sh/.github/actions/safe-deploy@main
+        with:
+          url: ${{ inputs.url }}
+          checks: ${{ inputs.checks }}
+          wrangler: bunx wrangler@4
+          deploy: |
+            for i in 1 2 3; do bunx wrangler@4 deploy && exit 0; sleep $((i * 20)); done
+            exit 1
+          drill: ${{ inputs.drill }}

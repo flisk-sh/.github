@@ -1,0 +1,40 @@
+name: Deploy
+
+# Every merge to main deploys. A deploy that breaks the site rolls itself back and leaves this run red.
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [deploy-token-rotated]
+  workflow_dispatch:
+    inputs:
+      drill:
+        description: Rehearse a rollback (deploy, then roll back)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: flisk-sh/.github/actions/safe-deploy@main
+        with:
+          url: https://example.flisk.si
+          checks: |
+            / 200
+          drill: ${{ inputs.drill || false }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -12,8 +12,10 @@ Contact: [hello@flisk.sh](mailto:hello@flisk.sh)
 
 ## Deploying a Worker
 
-[`deploy-worker.yml`](.github/workflows/deploy-worker.yml) deploys a Cloudflare Worker after every merge: it runs `bun test`, brings the D1 database up to date ([`scripts/d1-apply.mjs`](scripts/d1-apply.mjs)), deploys and checks that the live address answers. A repo needs only the short caller shown at the top of that file; [flisk-sh/secrets](https://github.com/flisk-sh/secrets/blob/main/AGENTS.md) then finds it and supplies the deploy token by itself.
+[`deploy-worker.yml`](.github/workflows/deploy-worker.yml) deploys a Cloudflare Worker after every merge: it runs `bun test`, brings the D1 database up to date ([`scripts/d1-apply.mjs`](scripts/d1-apply.mjs)), deploys and checks that the live address answers, and rolls back when the deploy broke it. A repo needs only the short caller shown at the top of that file; [flisk-sh/secrets](https://github.com/flisk-sh/secrets/blob/main/AGENTS.md) then finds it and supplies the deploy token by itself.
 
 ## Releasing single-action repositories
 
 [`action-release.yml`](.github/workflows/action-release.yml) releases a repository that holds one GitHub Action (codeql-goose, codeql-lobster, codeql-rattle) when its `*_analyze.py` or `action.yml` changed since the last `vX.Y.Z` tag. It stamps the next version (from the conventional commits since that tag) into a commit that only the new tag points at, runs the tests, and creates the tag and release with the repository's own `GITHUB_TOKEN`. A listed action's Marketplace page follows the latest release by itself. Raise `TOOL_VERSION` by hand to choose a bigger version. Call it at `@main`, so fixes reach every caller with nothing to re-pin; the script is read from the same commit as the workflow.
+
+[`actions/safe-deploy`](actions/safe-deploy/action.yml) deploys a Cloudflare Worker, checks the live site and rolls back by itself when the deploy broke it. Add the [Flisk deploy starter](workflow-templates/flisk-deploy.yml). How releases and rollbacks work, and why: [ADR-0001](docs/adr/0001-release-and-rollback.md).
