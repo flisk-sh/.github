@@ -100,7 +100,7 @@ jobs:
       - name: Install
         run: |
           if [ -f bun.lock ] || [ -f bun.lockb ]; then bun install --frozen-lockfile --ignore-scripts
-          elif [ -f package.json ]; then bun install --no-save --ignore-scripts
+          elif [ -f package-lock.json ]; then npm ci --ignore-scripts
           fi
       # The repository's own test script, else every test file. A repository with neither has nothing to run.
       - name: Test
