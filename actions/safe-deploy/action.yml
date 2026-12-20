@@ -18,6 +18,9 @@ inputs:
   wrangler:
     description: How to run Wrangler (used to note the live version and to roll back)
     default: npx --yes wrangler@4
+  working-directory:
+    description: Where the Wrangler config is (the job's defaults.run.working-directory does not reach into an action)
+    default: "."
   drill:
     description: "'true' rehearses a rollback: deploy, then roll back as if the checks had failed"
     default: "false"
@@ -27,6 +30,7 @@ runs:
   steps:
     - name: Deploy, check and roll back if broken
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
       env:
         SAFE_URL: ${{ inputs.url }}
         SAFE_CHECKS: ${{ inputs.checks }}
