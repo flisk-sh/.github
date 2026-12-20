@@ -113,10 +113,10 @@ jobs:
           PM: ${{ steps.stack.outputs.pm }}
         run: |
           case "$PM" in
-            bun) bun install --frozen-lockfile || bun install ;;
-            pnpm) corepack enable && pnpm install --frozen-lockfile ;;
-            yarn) corepack enable; yarn install --immutable || yarn install --frozen-lockfile ;;
-            *) if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi ;;
+            bun) bun install --ignore-scripts --frozen-lockfile || bun install ;;
+            pnpm) corepack enable && pnpm install --ignore-scripts --frozen-lockfile ;;
+            yarn --ignore-scripts) corepack enable; yarn install --immutable || yarn install --frozen-lockfile ;;
+            *) if [ -f package-lock.json ]; then npm ci --ignore-scripts; else npm install --no-audit --no-fund; fi ;;
           esac
 
       - name: Run package scripts
