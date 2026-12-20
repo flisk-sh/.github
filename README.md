@@ -10,6 +10,10 @@ Contact: [hello@flisk.sh](mailto:hello@flisk.sh)
 
 [`stalled-merge-queue.yml`](.github/workflows/stalled-merge-queue.yml) wakes a merge queue that GitHub stalled with entries but no batch building them (flisk-sh/flisk#5105). Add the [Flisk stalled merge queue starter](workflow-templates/flisk-stalled-merge-queue.yml) to a repo that uses a merge queue. The job needs `contents: read`, `actions: read`, `pull-requests: write` and `issues: write`; pin the workflow to a commit and pass the same commit as `scripts_ref`, because the script is read from that ref; pass a `token` secret only if `GITHUB_TOKEN` cannot dequeue or enqueue. The logic and its tests are in [`scripts/`](scripts/).
 
+## Deploying a Worker
+
+[`deploy-worker.yml`](.github/workflows/deploy-worker.yml) deploys a Cloudflare Worker after every merge: it runs `bun test`, brings the D1 database up to date ([`scripts/d1-apply.mjs`](scripts/d1-apply.mjs)), deploys and checks that the live address answers. A repo needs only the short caller shown at the top of that file; [flisk-sh/secrets](https://github.com/flisk-sh/secrets/blob/main/AGENTS.md) then finds it and supplies the deploy token by itself.
+
 ## Releasing single-action repositories
 
 [`action-release.yml`](.github/workflows/action-release.yml) releases a repository that holds one GitHub Action (codeql-goose, codeql-lobster, codeql-rattle) when its `*_analyze.py` or `action.yml` changed since the last `vX.Y.Z` tag. It stamps the next version (from the conventional commits since that tag) into a commit that only the new tag points at, runs the tests, and creates the tag and release with the repository's own `GITHUB_TOKEN`. A listed action's Marketplace page follows the latest release by itself. Raise `TOOL_VERSION` by hand to choose a bigger version. Call it at `@main`, so fixes reach every caller with nothing to re-pin; the script is read from the same commit as the workflow.

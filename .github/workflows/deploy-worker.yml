@@ -1,0 +1,89 @@
+# Deploys a Cloudflare Worker after a merge: tests, database, deploy, then a look at the live address. A commit that fails
+# the tests or needs a database change nothing can apply is never deployed. CLOUDFLARE_API_TOKEN is made and replaced by
+# flisk-sh/secrets; CLOUDFLARE_ACCOUNT_ID is an organization secret. Database rules: scripts/d1-apply.mjs.
+#
+# A caller is the whole setup (the rotator then finds it and supplies the token by itself):
+#   on:
+#     push: { branches: [main] }
+#     workflow_dispatch:
+#     repository_dispatch: { types: [deploy-token-rotated] }
+#   jobs:
+#     deploy:
+#       uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@main
+#       with: { url: https://example.flisk.si }
+#       secrets:
+#         CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+#         CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+name: Deploy a Worker (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      url:
+        description: Live address that must answer 200 after the deploy
+        type: string
+        required: true
+      bun_version:
+        type: string
+        default: "1.4.3"
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: false
+      CLOUDFLARE_ACCOUNT_ID:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy
+    # Only the default branch goes live, also on a manual run.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: deploy-worker-${{ github.repository }}
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Secrets present
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::No CLOUDFLARE_API_TOKEN yet. flisk-sh/secrets adds it within three hours and then starts this again."; exit 1; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::No CLOUDFLARE_ACCOUNT_ID (an organization secret)"; exit 1; }
+      # The newest commit of the default branch, so a re-run of an old run never puts old code back.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The commit of this workflow file itself, so the script always matches it.
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .flisk-deploy
+          persist-credentials: false
+      - name: Keep the shared scripts out of the checkout
+        run: mv .flisk-deploy "$RUNNER_TEMP/flisk-deploy"
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: ${{ inputs.bun_version }}
+      - name: Test
+        run: bun test
+      - name: Bring the database up to date
+        run: BUNX="$(command -v bunx)" node "$RUNNER_TEMP/flisk-deploy/scripts/d1-apply.mjs"
+      - name: Deploy the Worker
+        run: |
+          for i in 1 2 3; do bunx wrangler@4 deploy && exit 0; sleep $((i * 20)); done
+          exit 1
+      - name: The live site answers
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          for _ in 1 2 3 4 5 6; do
+            code=$(curl --proto '=https' --tlsv1.2 -s -o /dev/null -w '%{http_code}' "$URL") && [ "$code" = 200 ] && { echo "$URL: 200"; exit 0; }
+            sleep 5
+          done
+          echo "::error::$URL did not answer 200 after the deploy"; exit 1
