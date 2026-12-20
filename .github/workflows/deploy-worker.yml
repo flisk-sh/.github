@@ -35,6 +35,10 @@ on:
       bun_version:
         type: string
         default: "1.4.3"
+      environment:
+        description: GitHub environment that holds CLOUDFLARE_API_TOKEN. Empty means a repository secret.
+        type: string
+        default: ""
     secrets:
       CLOUDFLARE_API_TOKEN:
         required: false
@@ -51,6 +55,8 @@ jobs:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # A repository where outsiders can write keeps the token in an environment only main can use (ADR-0002).
+    environment: ${{ inputs.environment }}
     concurrency:
       group: deploy-worker-${{ github.repository }}
       cancel-in-progress: false
@@ -60,7 +66,7 @@ jobs:
     steps:
       - name: Secrets present
         run: |
-          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::No CLOUDFLARE_API_TOKEN yet. flisk-sh/secrets adds it within three hours and then starts this again."; exit 1; }
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::No CLOUDFLARE_API_TOKEN yet. See https://github.com/flisk-sh/secrets/blob/main/AGENTS.md for when it arrives."; exit 1; }
           [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::No CLOUDFLARE_ACCOUNT_ID (an organization secret)"; exit 1; }
       # The newest commit of the default branch, so a re-run of an old run never puts old code back.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

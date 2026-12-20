@@ -16,7 +16,12 @@ says how a deploy checks itself and rolls back. This one says how a repository g
    `deploy-token-rotated`. It does not copy the steps. A repository that needs an `environment` or steps of its own uses
    `actions/safe-deploy` in its own job (ADR-0001).
 2. **Nobody creates a token.** [flisk-sh/secrets](https://github.com/flisk-sh/secrets/blob/main/AGENTS.md) finds the
-   workflow, makes `CLOUDFLARE_API_TOKEN` with what the Wrangler config needs, and starts the deploy.
+   workflow, makes `CLOUDFLARE_API_TOKEN` with what the Wrangler config needs, and starts the deploy. It does this by
+   itself only when everyone who can push to the repository can also push to flisk-sh/gel.
+   Where others have write access (fleet and host), the owner decided on 2026-12-20 that only maintainers merge: branch
+   protection lets only maintainers and the `flisk-gel` App push `main`, a ruleset does the same for `claude/**` (the
+   merge bot merges those by itself), the job runs in a `production` environment that only `main` can use
+   (input `environment`), and the token target is added to the rotator by pull request.
 3. **The deploy updates the database** ([`scripts/d1-apply.mjs`](../../scripts/d1-apply.mjs)). `schema.sql` holds
    `CREATE ... IF NOT EXISTS` statements and is applied only when the live database lacks a table, column or index.
    A new column in an existing table goes in `migrations/`, applied once each by `wrangler d1 migrations apply`.
