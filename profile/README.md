@@ -148,7 +148,7 @@ cd my-team && flisk up
 <br>
 
 - **Coding agents:** `flisk mcp` gives your agent the Flisk tools, and [flisk-skills](https://github.com/flisk-sh/flisk-skills) teaches it to write `service.json` and run `flisk up`.
-- **Your own services:** describe each one in `service.json`, and `flisk up` starts them with health-checked startup order. With Docker it adds a proxy, Postgres and hot reload, and the generated Docker and Tilt files are plain and readable. See the [quickstart](https://flisk.sh/docs/quickstart/).
+- **Your own services:** describe each one in `service.json`, and `flisk up` starts them with health-checked startup order. With Docker it adds a proxy, Postgres and hot reload, and the generated Docker and Tilt files are plain and readable. See the [quickstart](https://flisk.sh/docs/quickstart/?utm_source=github&utm_medium=org-profile&utm_campaign=cli-quickstart).
 
 </details>
 
@@ -264,6 +264,6 @@ Each action runs checks and uploads SARIF to GitHub Code scanning. Unofficial co
 
 <div align="center">
 
-[Website](https://flisk.sh/) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Quickstart](https://flisk.sh/docs/quickstart/) · [Star flisk](https://github.com/flisk-sh/flisk-cli)
+[Website](https://flisk.sh/?utm_source=github&utm_medium=org-profile&utm_campaign=footer-website) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Quickstart](https://flisk.sh/docs/quickstart/?utm_source=github&utm_medium=org-profile&utm_campaign=footer-quickstart) · [Star flisk](https://github.com/flisk-sh/flisk-cli)
 
 </div>
