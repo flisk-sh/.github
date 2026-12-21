@@ -1,31 +1,178 @@
 <div align="center">
 
-<a href="https://trendshift.io/repositories/266432?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-266432" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/266432/daily?language=Starlark" alt="Flisk | Trendshift daily" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/266432?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-266432" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/266432/weekly?language=Starlark" alt="Flisk | Trendshift weekly" width="250" height="55"/></a>
-
-<img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/header-flisk.svg" alt="Flisk: your whole stack, running locally with one command." width="100%">
-
 # Your whole stack, running locally. One command.
 
-**Flisk generates the Docker and Tilt config for every service, so you skip the setup week and go straight to building.**
-No Kubernetes. No Compose file to maintain. Built for engineers and AI agents.
+```sh
+npx @flisk-sh/flisk demo
+```
 
-<p>
-  <a href="https://flisk.sh/docs/quickstart/"><img src="https://img.shields.io/badge/Start_in_30_seconds-22C55E?style=for-the-badge" alt="Start in 30 seconds"></a>
-  <a href="#see-it-run"><img src="https://img.shields.io/badge/Watch_the_demo-0B1620?style=for-the-badge" alt="Watch the demo"></a>
-  <a href="https://discord.gg/qMu5Xn8Kaq"><img src="https://img.shields.io/badge/Join_our_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join our Discord"></a>
-</p>
+Needs Node 22.12 or newer. Without Docker it starts three local processes on your machine. With Docker running and Tilt installed you get the full restaurant demo with Postgres instead.
 
-<p>
-  <a href="https://github.com/flisk-sh/flisk-cli"><img src="https://img.shields.io/github/stars/flisk-sh/flisk-cli?style=for-the-badge&logo=github&label=Star%20flisk&color=22C55E" alt="Star flisk on GitHub"></a>
-  <a href="https://www.npmjs.com/package/@flisk-sh/flisk"><img src="https://img.shields.io/npm/v/@flisk-sh/flisk?style=for-the-badge&logo=npm&color=16A34A" alt="npm version"></a>
-  <a href="https://github.com/flisk-sh"><img src="https://img.shields.io/github/followers/flisk-sh?style=for-the-badge&logo=github&label=Follow&color=4ADE80&labelColor=0B1620" alt="Follow flisk-sh on GitHub"></a>
-  <a href="https://github.com/flisk-sh/flisk-cli/blob/main/LICENSE"><img src="https://img.shields.io/github/license/flisk-sh/flisk-cli?style=for-the-badge&color=0B1620" alt="MIT license"></a>
-</p>
+<img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/demo-native.png" alt="The demo page on localhost:3000: the web, api and kitchen services with their pids, the folder ~/.flisk/flisk-demo-native, and three orders that are new, cooking and ready" width="100%">
+
+<sub>A real run without Docker. The page is <code>localhost:3000</code> on the machine that ran the command.</sub>
+
+[Docs](https://flisk.sh/docs/quickstart/) · [Starters](#make-it-yours) · [All products](#try-the-rest-in-your-browser) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Help build it](#-want-to-help-pick-what-you-know)
 
 </div>
 
----
+## What is now on your machine
+
+- **A folder:** `~/.flisk/flisk-demo-native`. It holds `web/`, `api/` and `kitchen/`, and each one has a `service.json` that says how it starts.
+- **Three services:** the website at `http://localhost:3000`, its API at `http://localhost:4000/api/menu`, and a kitchen worker with no port.
+- **An order you can place.** Click a dish, and the order goes from the page to the API, and the worker cooks it.
+- **A menu you can change.** Edit `data/menu.json` and the page updates in 2 seconds. Running `flisk demo` again keeps your edits.
+
+```sh
+cd ~/.flisk/flisk-demo-native
+flisk status        # what runs, on which port
+flisk down          # stop it
+flisk demo --reset  # remove the demo folders
+```
+
+## Try the rest in your browser
+
+Free and no sign-up needed. Each picture is the real product, and the Citable and README Score cards show real results for `flisk.sh` and `flisk-sh/flisk-cli`.
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://chat.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/chat.jpg" alt="Flisk Chat: a prompt box and example ideas" width="100%"></a>
+<br><b><a href="https://chat.flisk.si/">Flisk Chat</a></b><br>
+Describe a website or app. It runs on a real computer and gives you a live link.
+</td>
+<td width="33%" valign="top">
+<a href="https://code.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/code.jpg" alt="Flisk Code asking for approval before it edits a file" width="100%"></a>
+<br><b><a href="https://code.flisk.si/">Flisk Code</a></b><br>
+A coding agent on your machine that asks before it changes anything, and can undo.
+</td>
+<td width="33%" valign="top">
+<a href="https://pages.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/pages.jpg" alt="Pages: a live space at pages.flisk.si/@user" width="100%"></a>
+<br><b><a href="https://pages.flisk.si/">Pages</a></b><br>
+Your agent builds a page. One command makes it a link at <code>pages.flisk.si/@you</code>.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://citable.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, every answer engine allowed" width="100%"></a>
+<br><b><a href="https://citable.flisk.si/">Citable</a></b><br>
+Can ChatGPT, Claude and Perplexity cite your site? A check per crawler, with the fix.
+</td>
+<td width="33%" valign="top">
+<a href="https://readme.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A" width="100%"></a>
+<br><b><a href="https://readme.flisk.si/">README Score</a></b><br>
+Your README out of 100, with a fix for every miss. Same README, same score.
+</td>
+<td width="33%" valign="top">
+<a href="https://flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/all.jpg" alt="flisk.si: every Flisk product on one page" width="100%"></a>
+<br><b><a href="https://flisk.si/">Everything we build</a></b><br>
+Every product, plugin, template and example from the Flisk team, on one page.
+</td>
+</tr>
+</table>
+
+## Make it yours
+
+Start a project of your own from a starter that also runs without Docker:
+
+```sh
+npm install -g @flisk-sh/flisk
+flisk project swarm --path my-team
+cd my-team && flisk up
+```
+
+| Starter | What you get |
+| --- | --- |
+| `swarm` | AI team: one assistant splits a goal into tasks and three helpers finish them |
+| `security` | Security checker: one assistant scans, one sorts what it found, one writes the report |
+| `super-agent` | AI researcher: plans a task, looks things up, writes and checks the result (uses Claude when you add an Anthropic key) |
+| `langgraph` | Step-by-step AI writer: plans, researches, writes and checks, and picks up where it stopped |
+| `tool-loop` | Simple AI helper: an assistant that uses tools, with a practice model so it works offline |
+
+`flisk project --list` shows all 17 starters. The other 12 need Docker.
+
+<details>
+<summary><strong>If it does not start</strong></summary>
+
+<br>
+
+- **Node is older than 22.12.** Install a newer Node, then run the command again.
+- **Every port from 3000 to 4100 is taken.** Stop a program that listens on one of them.
+- **`~/.flisk/flisk-demo-native` exists and is not a demo folder.** Remove it, or run `flisk demo --dir <path>`.
+- **Something else.** Run `flisk doctor`, or ask on [Discord](https://discord.gg/qMu5Xn8Kaq).
+
+</details>
+
+## Other ways in
+
+- **Coding agents:** `flisk mcp` gives your agent the Flisk tools, and [flisk-skills](https://github.com/flisk-sh/flisk-skills) teaches it to write `service.json` and run `flisk up`.
+- **Your own services:** describe each one in `service.json`, and `flisk up` starts them with health-checked startup order. With Docker it adds a proxy, Postgres and hot reload, and the generated Docker and Tilt files are plain and readable. See the [quickstart](https://flisk.sh/docs/quickstart/).
+
+<details>
+<summary><strong>More: comparison, benchmark, how it works, examples, repositories</strong></summary>
+
+<br>
+
+### Flisk vs. the usual setup
+
+| What you get | **Flisk** | Compose | Local Kubernetes | Tilt |
+|---|:---:|:---:|:---:|:---:|
+| Scaffold a new service in one command | ✅ | ❌ | ❌ | ❌ |
+| Hot reload on file change | ✅ | ⚠️ | ⚠️ | ✅ |
+| Health-checked startup order | ✅ | ⚠️ | ✅ | ⚠️ |
+| Proxy, Postgres, monitoring included | ✅ | ❌ | ❌ | ❌ |
+| Runs without a cluster | ✅ | ✅ | ❌ | ⚠️ |
+| Start one slice of a big system | ✅ `flisk up <stack>` | ⚠️ | ⚠️ | ⚠️ |
+
+#### It scales
+
+> **100 services. All healthy in 112 seconds. 1.6 GiB of memory. Zero OOM kills.** On a 16 GB machine.
+> [See the benchmark](https://github.com/flisk-sh/flisk-cli/blob/main/docs/benchmarks/scale-bench.md) (generated `/health` fixture, not a product example).
+
+### How it works
+
+```text
+Project                 one repo, one local landscape
+  Stack                 a business slice: shop, identity, kitchen…  →  flisk up <stack>
+    Resource            one API, frontend, worker, or database
+      service.json      what it is and what it depends on
+      .autogenerated/   generated local wiring
+```
+
+Docker runs the containers. Tilt runs the dev loop. Flisk writes the config. Generated files are plain and readable, with no hidden platform.
+
+### Examples with Docker
+
+| I want to see… | Start with |
+| --- | --- |
+| The smallest working setup (2 stacks, 4 services) | [flisk-example](https://github.com/flisk-sh/flisk-example) |
+| A SaaS dashboard with a checkout button | [flisk-saas-starter](https://github.com/flisk-sh/flisk-saas-starter) |
+| A storefront and catalog API (Vue 3 + Hono) | [flisk-ecommerce-example](https://github.com/flisk-sh/flisk-ecommerce-example) |
+| Auth, queues, and email locally (OIDC, NATS JetStream, Mailpit) | [flisk-auth-queue-email-example](https://github.com/flisk-sh/flisk-auth-queue-email-example) |
+| A multi-stack business system (reservations, kitchen, menu, floor) | [flisk-restaurant-example](https://github.com/flisk-sh/flisk-restaurant-example) |
+| Identity admin, portal, and compliance stacks | [flisk-user-management](https://github.com/flisk-sh/flisk-user-management) |
+| Flisk inside Docker Compose, no host install | [flisk-docker-compose-example](https://github.com/flisk-sh/flisk-docker-compose-example) |
+| Guided lessons | [flisk-labs](https://github.com/flisk-sh/flisk-labs) |
+| 100 services at once | [flisk-erp-system](https://github.com/flisk-sh/flisk-erp-system) |
+
+### Repositories
+
+| | |
+| --- | --- |
+| ⭐ [**flisk**](https://github.com/flisk-sh/flisk-cli) | The CLI |
+| [website](https://github.com/flisk-sh/website) | Docs |
+| [releases](https://github.com/flisk-sh/releases) | Prebuilt binaries for Linux and macOS, with checksums |
+| [flisk-skills](https://github.com/flisk-sh/flisk-skills) | Agent skills so AI agents can write `service.json` and run `flisk up` |
+| [awesome-flisk-framework](https://github.com/flisk-sh/awesome-flisk-framework) | Curated examples, docs, and community projects |
+
+<p>
+  <a href="https://trendshift.io/repositories/266432?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-266432" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/266432/daily?language=Starlark" alt="Flisk | Trendshift daily" width="250" height="55"/></a>
+  <a href="https://github.com/flisk-sh/flisk-cli"><img src="https://img.shields.io/github/stars/flisk-sh/flisk-cli?style=flat&logo=github&label=Star%20flisk&color=22C55E" alt="Star flisk on GitHub"></a>
+  <a href="https://www.npmjs.com/package/@flisk-sh/flisk"><img src="https://img.shields.io/npm/v/@flisk-sh/flisk?style=flat&logo=npm&color=16A34A" alt="npm version"></a>
+  <a href="https://github.com/flisk-sh/flisk-cli/blob/main/LICENSE"><img src="https://img.shields.io/github/license/flisk-sh/flisk-cli?style=flat&color=0B1620" alt="MIT license"></a>
+</p>
+
+</details>
 
 ## 🙋 Want to help? Pick what you know
 
@@ -51,96 +198,6 @@ No Kubernetes. No Compose file to maintain. Built for engineers and AI agents.
 
 > **Teachers and study groups:** send your students to this page. Docs tasks suit beginners, JavaScript, TypeScript and Python tasks suit anyone who has written a small program. Ask in Discord and we'll pick a batch of tasks for your group.
 
-## See it run
-
-<a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/assets/demo-cli.svg"><img src="https://raw.githubusercontent.com/flisk-sh/flisk-cli/main/docs/assets/demo-cli.svg" alt="Four flisk commands create a project, an API and a website, then start them" width="100%"></a>
-
-Or run the real thing: `npx @flisk-sh/flisk demo`. With no Docker it starts a small menu app as two local processes in about a second.
-
-## Try it in 30 seconds
-
-```sh
-npm install -g @flisk-sh/flisk
-flisk project --yes                                            # set up the project
-flisk resource orders-api --type backend --stack shop --yes    # scaffold a service
-flisk up shop                                                  # run it with hot reload
-```
-
-Describe each service once in `service.json`. Flisk wires up the rest: proxy, Postgres, monitoring, health-checked startup order, and hot reload.
-
-- **Onboard in one command, not a week.** New teammates clone, run `flisk up`, and code.
-- **Run only what you need.** Start the `shop` stack without booting the whole system.
-- **Nothing hidden.** The generated Docker and Tilt files are plain and readable.
-
-## Built for AI agents
-
-Give your coding agent one contract instead of a pile of Compose and Dockerfiles. Agents write `service.json`, run `flisk up`, and get a working local environment on their own. [flisk-skills](https://github.com/flisk-sh/flisk-skills) gives them the skills to do it.
-
-## Flisk vs. the usual setup
-
-| What you get | **Flisk** | Compose | Local Kubernetes | Tilt |
-|---|:---:|:---:|:---:|:---:|
-| Scaffold a new service in one command | ✅ | ❌ | ❌ | ❌ |
-| Hot reload on file change | ✅ | ⚠️ | ⚠️ | ✅ |
-| Health-checked startup order | ✅ | ⚠️ | ✅ | ⚠️ |
-| Proxy, Postgres, monitoring included | ✅ | ❌ | ❌ | ❌ |
-| Runs without a cluster | ✅ | ✅ | ❌ | ⚠️ |
-| Start one slice of a big system | ✅ `flisk up <stack>` | ⚠️ | ⚠️ | ⚠️ |
-
-### It scales
-
-> **100 services. All healthy in 112 seconds. 1.6 GiB of memory. Zero OOM kills.** On a 16 GB machine.
-> [See the benchmark](https://github.com/flisk-sh/flisk-cli/blob/main/docs/benchmarks/scale-bench.md) (generated `/health` fixture, not a product example).
-
-## Is Flisk for you?
-
-**Yes, if** you're an engineer or tech lead running several services locally and you spend more time on Compose, Dockerfiles, and onboarding than on shipping.
-
-**Not yet, if** a single Compose file already works for you. Production deploys stay on Helm; Flisk is for the inner loop.
-
-## How it works
-
-```text
-Project                 one repo, one local landscape
-  Stack                 a business slice: shop, identity, kitchen…  →  flisk up <stack>
-    Resource            one API, frontend, worker, or database
-      service.json      what it is and what it depends on
-      .autogenerated/   generated local wiring
-```
-
-Docker runs the containers. Tilt runs the dev loop. Flisk writes the config. Generated files are plain and readable, with no hidden platform.
-
-## Pick an example and run it
-
-| I want to see… | Start with |
-| --- | --- |
-| The smallest working setup (2 stacks, 4 services) | [flisk-example](https://github.com/flisk-sh/flisk-example) |
-| A SaaS dashboard with a checkout button | [flisk-saas-starter](https://github.com/flisk-sh/flisk-saas-starter) |
-| A storefront and catalog API (Vue 3 + Hono) | [flisk-ecommerce-example](https://github.com/flisk-sh/flisk-ecommerce-example) |
-| Auth, queues, and email locally (OIDC, NATS JetStream, Mailpit) | [flisk-auth-queue-email-example](https://github.com/flisk-sh/flisk-auth-queue-email-example) |
-| A multi-stack business system (reservations, kitchen, menu, floor) | [flisk-restaurant-example](https://github.com/flisk-sh/flisk-restaurant-example) |
-| Identity admin, portal, and compliance stacks | [flisk-user-management](https://github.com/flisk-sh/flisk-user-management) |
-| Flisk inside Docker Compose, no host install | [flisk-docker-compose-example](https://github.com/flisk-sh/flisk-docker-compose-example) |
-| Guided lessons | [flisk-labs](https://github.com/flisk-sh/flisk-labs) |
-| 100 services at once | [flisk-erp-system](https://github.com/flisk-sh/flisk-erp-system) |
-
-## Build with Flisk
-
-| | |
-| --- | --- |
-| ⭐ [**flisk**](https://github.com/flisk-sh/flisk-cli) | The CLI |
-| [website](https://github.com/flisk-sh/website) | Docs |
-| [releases](https://github.com/flisk-sh/releases) | Prebuilt binaries for Linux and macOS, with checksums |
-| [flisk-skills](https://github.com/flisk-sh/flisk-skills) | Agent skills so AI agents can write `service.json` and run `flisk up` |
-| [awesome-flisk-framework](https://github.com/flisk-sh/awesome-flisk-framework) | Curated examples, docs, and community projects |
-
-## Join in
-
-- **Find a first task:** [docs](https://github.com/search?type=issues&s=created&o=desc&q=org%3Aflisk-sh+is%3Aissue+is%3Aopen+no%3Aassignee+label%3Adocumentation%2Cdocs) · [JavaScript](https://github.com/search?type=issues&s=created&o=desc&q=org%3Aflisk-sh+is%3Aissue+is%3Aopen+no%3Aassignee+language%3Ajavascript) · [TypeScript](https://github.com/search?type=issues&s=created&o=desc&q=org%3Aflisk-sh+is%3Aissue+is%3Aopen+no%3Aassignee+language%3Atypescript) · [Python](https://github.com/search?type=issues&s=created&o=desc&q=org%3Aflisk-sh+is%3Aissue+is%3Aopen+no%3Aassignee+language%3Apython) · [CONTRIBUTING.md](https://github.com/flisk-sh/flisk-cli/blob/main/.github/CONTRIBUTING.md)
-- **Talk to us:** [Discord](https://discord.gg/qMu5Xn8Kaq), where maintainers help you pick a task.
-- **Show what you built:** [open an issue](https://github.com/flisk-sh/flisk-cli/issues/new/choose) and we'll feature it in Awesome Flisk.
-- **Like it?** A [star](https://github.com/flisk-sh/flisk-cli) helps other developers find it.
-
 <details>
 <summary><strong>Also from us: free code-scanning actions on GitHub Marketplace</strong></summary>
 
@@ -158,12 +215,6 @@ Each action runs checks and uploads SARIF to GitHub Code scanning. Unofficial co
 
 <div align="center">
 
-**Flisk: your whole stack, running locally.**
-
-<a href="https://github.com/flisk-sh/flisk-cli"><img src="https://img.shields.io/badge/Get_started-flisk-22C55E?style=for-the-badge&logo=github" alt="Get started with flisk"></a>
-<a href="https://www.npmjs.com/package/@flisk-sh/flisk"><img src="https://img.shields.io/npm/v/@flisk-sh/flisk?style=for-the-badge&logo=npm&color=16A34A" alt="npm version"></a>
-<a href="https://github.com/flisk-sh"><img src="https://img.shields.io/github/followers/flisk-sh?style=for-the-badge&logo=github&label=Follow&color=4ADE80&labelColor=0B1620" alt="Follow flisk-sh on GitHub"></a>
-
-[Website](https://flisk.sh/) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Quickstart](https://flisk.sh/docs/quickstart/) · [Examples](https://flisk.sh/docs/examples/) · [Demo](#see-it-run)
+[Website](https://flisk.sh/) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Quickstart](https://flisk.sh/docs/quickstart/) · [Star flisk](https://github.com/flisk-sh/flisk-cli)
 
 </div>
