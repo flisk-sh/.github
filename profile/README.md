@@ -12,7 +12,7 @@ Needs Node 22.12 or newer. Without Docker it starts three local processes on you
 
 <sub>A real run without Docker. The page is <code>localhost:3000</code> on the machine that ran the command.</sub>
 
-[Docs](https://flisk.sh/docs/quickstart/) · [Starters](#make-it-yours) · [All products](#try-the-rest-in-your-browser) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Help build it](#-want-to-help-pick-what-you-know)
+[Docs](https://flisk.sh/docs/quickstart/) · [Starters](#make-it-yours) · [All products](#what-you-can-do-with-flisk) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Help build it](#-want-to-help-pick-what-you-know)
 
 </div>
 
@@ -30,43 +30,43 @@ flisk down          # stop it
 flisk demo --reset  # remove the demo folders
 ```
 
-## Try the rest in your browser
+## What you can do with Flisk
 
-Free and no sign-up needed. Each picture is the real product, and the Citable and README Score cards show real results for `flisk.sh` and `flisk-sh/flisk-cli`.
+Each card is a real run: what was typed, and what came back. All free, no sign-up.
 
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://chat.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/chat.jpg" alt="Flisk Chat: a prompt box and example ideas" width="100%"></a>
-<br><b><a href="https://chat.flisk.si/">Flisk Chat</a></b><br>
-Describe a website or app. It runs on a real computer and gives you a live link.
+<a href="#your-whole-stack-running-locally-one-command"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/cli.jpg" alt="Three services running: web, api and a kitchen worker, with orders new, cooking and ready" width="100%"></a>
+<br><b>Flisk CLI</b>. Your whole stack on your laptop: services, ports and health checks, from one command.<br>
+<a href="#your-whole-stack-running-locally-one-command">Run it →</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://code.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/code.jpg" alt="Flisk Code asking for approval before it edits a file" width="100%"></a>
-<br><b><a href="https://code.flisk.si/">Flisk Code</a></b><br>
-A coding agent on your machine that asks before it changes anything, and can undo.
+<a href="https://chat.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/chat.jpg" alt="A one-page coffee shop site called Bean There, built by Flisk Chat from one sentence" width="100%"></a>
+<br><b>Flisk Chat</b>. Describe a website or app in one sentence and get a live link back.<br>
+<a href="https://chat.flisk.si/">Describe yours →</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://pages.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/pages.jpg" alt="Pages: a live space at pages.flisk.si/@user" width="100%"></a>
-<br><b><a href="https://pages.flisk.si/">Pages</a></b><br>
-Your agent builds a page. One command makes it a link at <code>pages.flisk.si/@you</code>.
+<a href="https://code.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/code.jpg" alt="Flisk Code waiting for approval before it edits index.html (sample project)" width="100%"></a>
+<br><b>Flisk Code</b>. A coding agent on your machine that shows each change and waits for your yes.<br>
+<a href="https://code.flisk.si/">Get it →</a>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://citable.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, every answer engine allowed" width="100%"></a>
-<br><b><a href="https://citable.flisk.si/">Citable</a></b><br>
-Can ChatGPT, Claude and Perplexity cite your site? A check per crawler, with the fix.
+<a href="https://pages.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/pages.jpg" alt="A dev tools radar published at pages.flisk.si/@odykyi/devex-radar" width="100%"></a>
+<br><b>Pages</b>. Your agent builds a page. One command turns it into a link you can share.<br>
+<a href="https://pages.flisk.si/">Publish yours →</a>
+</td>
+<td width="33%" valign="top">
+<a href="https://citable.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, all 7 answer engines allowed" width="100%"></a>
+<br><b>Citable</b>. Can ChatGPT, Claude and Perplexity cite your site? One check per crawler, with the fix.<br>
+<a href="https://citable.flisk.si/">Check your site →</a>
 </td>
 <td width="33%" valign="top">
 <a href="https://readme.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A" width="100%"></a>
-<br><b><a href="https://readme.flisk.si/">README Score</a></b><br>
-Your README out of 100, with a fix for every miss. Same README, same score.
-</td>
-<td width="33%" valign="top">
-<a href="https://flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/all.jpg" alt="flisk.si: every Flisk product on one page" width="100%"></a>
-<br><b><a href="https://flisk.si/">Everything we build</a></b><br>
-Every product, plugin, template and example from the Flisk team, on one page.
+<br><b>README Score</b>. Your README out of 100, with a fix for every miss. Same README, same score.<br>
+<a href="https://readme.flisk.si/">Score your README →</a>
 </td>
 </tr>
 </table>
