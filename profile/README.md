@@ -1,16 +1,76 @@
 <div align="center">
 
-# Start with something of yours
+# Your own website, live in a minute
 
-**[Score your README →](https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=hero-readme)**
+Pick the closest one. The sentence is already typed for you: press Send and you get a real page at its own link. Free, no sign-up.
 
-Paste `github.com/you/your-repo`. In a few seconds you get your README's score out of 100 and a fix for every miss. No install, no sign-up.
+<table>
+<tr>
+<td width="33%" valign="top" align="center">
+<a href="https://chat.flisk.si/?q=A%20one-page%20website%20for%20my%20coffee%20shop&amp;utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=own-coffee"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/own-coffee.jpg" alt="A coffee shop website with a photo, a menu with prices and opening hours" width="100%"></a>
+<br><b><a href="https://chat.flisk.si/?q=A%20one-page%20website%20for%20my%20coffee%20shop&amp;utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=own-coffee">Make my coffee shop page →</a></b>
+</td>
+<td width="33%" valign="top" align="center">
+<a href="https://chat.flisk.si/?q=A%20wedding%20page%20with%20the%20date%2C%20the%20place%20and%20an%20RSVP%20form&amp;utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=own-wedding"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/own-wedding.jpg" alt="A wedding page with the date, the place and an RSVP button" width="100%"></a>
+<br><b><a href="https://chat.flisk.si/?q=A%20wedding%20page%20with%20the%20date%2C%20the%20place%20and%20an%20RSVP%20form&amp;utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=own-wedding">Make my wedding page →</a></b>
+</td>
+<td width="33%" valign="top" align="center">
+<a href="https://chat.flisk.si/?q=A%20menu%20page%20for%20my%20bakery%20with%20prices%20and%20opening%20hours&amp;utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=own-bakery"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/own-bakery.jpg" alt="A bakery menu page with bread, pastries, prices and opening hours" width="100%"></a>
+<br><b><a href="https://chat.flisk.si/?q=A%20menu%20page%20for%20my%20bakery%20with%20prices%20and%20opening%20hours&amp;utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=own-bakery">Make my bakery page →</a></b>
+</td>
+</tr>
+</table>
 
-<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=hero-readme"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A, and the README itself with a numbered mark at each line to fix" width="560"></a>
+**[Or describe something else →](https://chat.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=own-other)**
 
----
+</div>
 
-### Or run a whole stack on your laptop. One command.
+**Then make it yours.** In the same chat, say your name, your prices or your hours, and the page changes. Press **Keep this page** and your link stays up: 90 days as a guest, no end date once you sign in with GitHub. You can also download it as one HTML file.
+
+## More from Flisk
+
+Each picture is a real run. All free.
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="#run-a-whole-stack-on-your-laptop"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/cli.jpg" alt="Three services running: web, api and a kitchen worker, with orders new, cooking and ready" width="100%"></a>
+<br><b>Flisk CLI</b>. Your whole stack on your laptop: services, ports and health checks, from one command.<br>
+<a href="#run-a-whole-stack-on-your-laptop">Run it →</a>
+</td>
+<td width="33%" valign="top">
+<a href="https://code.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-code"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/code.jpg" alt="Flisk Code waiting for approval before it edits index.html (sample project)" width="100%"></a>
+<br><b>Flisk Code</b>. A coding agent on your machine that shows each change and waits for your yes.<br>
+<a href="https://code.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-code">Get it →</a>
+</td>
+<td width="33%" valign="top">
+<a href="https://pages.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-pages"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/pages.jpg" alt="A dev tools radar published at pages.flisk.si/@odykyi/devex-radar" width="100%"></a>
+<br><b>Pages</b>. Your agent builds a page. One command turns it into a link you can share.<br>
+<a href="https://pages.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-pages">Publish yours →</a>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://citable.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-citable"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, and the page as an AI crawler receives it" width="100%"></a>
+<br><b>Citable</b>. Can ChatGPT, Claude and Perplexity cite your site? One check per crawler, with the fix.<br>
+<a href="https://citable.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-citable">Check your site →</a>
+</td>
+<td width="33%" valign="top">
+<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-readme"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, with a numbered mark at each line to fix" width="100%"></a>
+<br><b>README Score</b>. Your README out of 100, with a fix for every miss. Same README, same score.<br>
+<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-readme">Score your README →</a>
+</td>
+<td width="33%" valign="top">
+<a href="https://chat.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-chat"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/chat.jpg" alt="A one-page coffee shop site called Bean There, built by Flisk Chat from one sentence" width="100%"></a>
+<br><b>Flisk Chat</b>. The one from the top of this page: describe a website or app, get a live link.<br>
+<a href="https://chat.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-chat">Describe yours →</a>
+</td>
+</tr>
+</table>
+
+## Run a whole stack on your laptop
+
+For developers. One command, no install:
 
 ```sh
 npx @flisk-sh/flisk demo
@@ -18,15 +78,18 @@ npx @flisk-sh/flisk demo
 
 Needs Node 22.12 or newer. Without Docker it starts three local processes on your machine. With Docker running and Tilt installed you get the full restaurant demo with Postgres instead.
 
+<div align="center">
+
 <img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/demo-native.png" alt="The demo page on localhost:3000: the web, api and kitchen services with their pids, the folder ~/.flisk/flisk-demo-native, and three orders that are new, cooking and ready" width="100%">
 
 <sub>A real run without Docker. The page is <code>localhost:3000</code> on the machine that ran the command.</sub>
 
-[Docs](https://flisk.sh/docs/quickstart/) · [Starters](#make-it-yours) · [All products](#what-you-can-do-with-flisk) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Help build it](#-want-to-help-pick-what-you-know)
-
 </div>
 
-## What is now on your machine
+<details>
+<summary><strong>What you have after you run it</strong></summary>
+
+<br>
 
 - **A folder:** `~/.flisk/flisk-demo-native`. It holds `web/`, `api/` and `kitchen/`, and each one has a `service.json` that says how it starts.
 - **Three services:** the website at `http://localhost:3000`, its API at `http://localhost:4000/api/menu`, and a kitchen worker with no port.
@@ -40,56 +103,20 @@ flisk down          # stop it
 flisk demo --reset  # remove the demo folders
 ```
 
-## What you can do with Flisk
+</details>
 
-Each card is a real run: what was typed, and what came back. All free, no sign-up.
-
-<table>
-<tr>
-<td width="33%" valign="top">
-<a href="#or-run-a-whole-stack-on-your-laptop-one-command"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/cli.jpg" alt="Three services running: web, api and a kitchen worker, with orders new, cooking and ready" width="100%"></a>
-<br><b>Flisk CLI</b>. Your whole stack on your laptop: services, ports and health checks, from one command.<br>
-<a href="#or-run-a-whole-stack-on-your-laptop-one-command">Run it →</a>
-</td>
-<td width="33%" valign="top">
-<a href="https://chat.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-chat"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/chat.jpg" alt="A one-page coffee shop site called Bean There, built by Flisk Chat from one sentence" width="100%"></a>
-<br><b>Flisk Chat</b>. Describe a website or app in one sentence and get a live link back.<br>
-<a href="https://chat.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-chat">Describe yours →</a>
-</td>
-<td width="33%" valign="top">
-<a href="https://code.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-code"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/code.jpg" alt="Flisk Code waiting for approval before it edits index.html (sample project)" width="100%"></a>
-<br><b>Flisk Code</b>. A coding agent on your machine that shows each change and waits for your yes.<br>
-<a href="https://code.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-code">Get it →</a>
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<a href="https://pages.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-pages"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/pages.jpg" alt="A dev tools radar published at pages.flisk.si/@odykyi/devex-radar" width="100%"></a>
-<br><b>Pages</b>. Your agent builds a page. One command turns it into a link you can share.<br>
-<a href="https://pages.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-pages">Publish yours →</a>
-</td>
-<td width="33%" valign="top">
-<a href="https://citable.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-citable"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, and the page as an AI crawler receives it" width="100%"></a>
-<br><b>Citable</b>. Can ChatGPT, Claude and Perplexity cite your site? One check per crawler, with the fix.<br>
-<a href="https://citable.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-citable">Check your site →</a>
-</td>
-<td width="33%" valign="top">
-<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-readme"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, with a numbered mark at each line to fix" width="100%"></a>
-<br><b>README Score</b>. Your README out of 100, with a fix for every miss. Same README, same score.<br>
-<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-readme">Score your README →</a>
-</td>
-</tr>
-</table>
-
-## Make it yours
-
-Start a project of your own from a starter that also runs without Docker:
+**Your own project** instead of the demo:
 
 ```sh
 npm install -g @flisk-sh/flisk
 flisk project swarm --path my-team
 cd my-team && flisk up
 ```
+
+<details>
+<summary><strong>Pick another starter</strong></summary>
+
+<br>
 
 | Starter | What you get |
 | --- | --- |
@@ -100,6 +127,8 @@ cd my-team && flisk up
 | `tool-loop` | Simple AI helper: an assistant that uses tools, with a practice model so it works offline |
 
 `flisk project --list` shows all 17 starters. The other 12 need Docker.
+
+</details>
 
 <details>
 <summary><strong>If it does not start</strong></summary>
@@ -113,10 +142,15 @@ cd my-team && flisk up
 
 </details>
 
-## Other ways in
+<details>
+<summary><strong>With a coding agent, or your own services</strong></summary>
+
+<br>
 
 - **Coding agents:** `flisk mcp` gives your agent the Flisk tools, and [flisk-skills](https://github.com/flisk-sh/flisk-skills) teaches it to write `service.json` and run `flisk up`.
 - **Your own services:** describe each one in `service.json`, and `flisk up` starts them with health-checked startup order. With Docker it adds a proxy, Postgres and hot reload, and the generated Docker and Tilt files are plain and readable. See the [quickstart](https://flisk.sh/docs/quickstart/).
+
+</details>
 
 <details>
 <summary><strong>More: comparison, benchmark, how it works, examples, repositories</strong></summary>
@@ -200,13 +234,18 @@ Docker runs the containers. Tilt runs the dev loop. Flisk writes the config. Gen
   <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/contributing/quick-start.md"><img src="https://img.shields.io/badge/First_PR_guide-0B1620?style=for-the-badge&logo=github" alt="First pull request guide"></a>
 </p>
 
-**Your first pull request in 3 steps**
+<details>
+<summary><strong>Your first pull request in 3 steps</strong></summary>
+
+<br>
 
 1. **Pick a task** from a button above and comment `I'll take this` on the issue, so two people don't fix the same thing.
 2. **Fork the repo, fix it, open a pull request.** The [first PR guide](https://github.com/flisk-sh/flisk-cli/blob/main/docs/contributing/quick-start.md) walks you through it. Small fixes are welcome: a typo, a broken link, a missing line in a README.
 3. **Post your PR link in `#start-here` on [Discord](https://discord.gg/qMu5Xn8Kaq).** You get the Contributor role and the private `#contributors` channel with the maintainers.
 
 > **Teachers and study groups:** send your students to this page. Docs tasks suit beginners, JavaScript, TypeScript and Python tasks suit anyone who has written a small program. Ask in Discord and we'll pick a batch of tasks for your group.
+
+</details>
 
 <details>
 <summary><strong>Also from us: free code-scanning actions on GitHub Marketplace</strong></summary>
