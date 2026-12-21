@@ -49,7 +49,7 @@ A coding agent on your machine that asks before it changes anything, and can und
 <td width="33%" valign="top">
 <a href="https://pages.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/pages.jpg" alt="Pages: a live space at pages.flisk.si/@user" width="100%"></a>
 <br><b><a href="https://pages.flisk.si/">Pages</a></b><br>
-Your agent builds a page. One command makes it a link at pages.flisk.si/@you.
+Your agent builds a page. One command makes it a link at <code>pages.flisk.si/@you</code>.
 </td>
 </tr>
 <tr>
