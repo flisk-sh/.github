@@ -1,6 +1,16 @@
 <div align="center">
 
-# Your whole stack, running locally. One command.
+# Start with something of yours
+
+**[Score your README →](https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=hero-readme)**
+
+Paste `github.com/you/your-repo`. In a few seconds you get your README's score out of 100 and a fix for every miss. No install, no sign-up.
+
+<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=hero-readme"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A, with a button to fix every miss" width="560"></a>
+
+---
+
+### Or run a whole stack on your laptop. One command.
 
 ```sh
 npx @flisk-sh/flisk demo
@@ -37,36 +47,36 @@ Each card is a real run: what was typed, and what came back. All free, no sign-u
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="#your-whole-stack-running-locally-one-command"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/cli.jpg" alt="Three services running: web, api and a kitchen worker, with orders new, cooking and ready" width="100%"></a>
+<a href="#or-run-a-whole-stack-on-your-laptop-one-command"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/cli.jpg" alt="Three services running: web, api and a kitchen worker, with orders new, cooking and ready" width="100%"></a>
 <br><b>Flisk CLI</b>. Your whole stack on your laptop: services, ports and health checks, from one command.<br>
-<a href="#your-whole-stack-running-locally-one-command">Run it →</a>
+<a href="#or-run-a-whole-stack-on-your-laptop-one-command">Run it →</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://chat.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/chat.jpg" alt="A one-page coffee shop site called Bean There, built by Flisk Chat from one sentence" width="100%"></a>
+<a href="https://chat.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-chat"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/chat.jpg" alt="A one-page coffee shop site called Bean There, built by Flisk Chat from one sentence" width="100%"></a>
 <br><b>Flisk Chat</b>. Describe a website or app in one sentence and get a live link back.<br>
-<a href="https://chat.flisk.si/">Describe yours →</a>
+<a href="https://chat.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-chat">Describe yours →</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://code.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/code.jpg" alt="Flisk Code waiting for approval before it edits index.html (sample project)" width="100%"></a>
+<a href="https://code.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-code"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/code.jpg" alt="Flisk Code waiting for approval before it edits index.html (sample project)" width="100%"></a>
 <br><b>Flisk Code</b>. A coding agent on your machine that shows each change and waits for your yes.<br>
-<a href="https://code.flisk.si/">Get it →</a>
+<a href="https://code.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-code">Get it →</a>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://pages.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/pages.jpg" alt="A dev tools radar published at pages.flisk.si/@odykyi/devex-radar" width="100%"></a>
+<a href="https://pages.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-pages"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/pages.jpg" alt="A dev tools radar published at pages.flisk.si/@odykyi/devex-radar" width="100%"></a>
 <br><b>Pages</b>. Your agent builds a page. One command turns it into a link you can share.<br>
-<a href="https://pages.flisk.si/">Publish yours →</a>
+<a href="https://pages.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-pages">Publish yours →</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://citable.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, all 7 answer engines allowed" width="100%"></a>
+<a href="https://citable.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-citable"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, all 7 answer engines allowed" width="100%"></a>
 <br><b>Citable</b>. Can ChatGPT, Claude and Perplexity cite your site? One check per crawler, with the fix.<br>
-<a href="https://citable.flisk.si/">Check your site →</a>
+<a href="https://citable.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-citable">Check your site →</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://readme.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A" width="100%"></a>
+<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-readme"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A" width="100%"></a>
 <br><b>README Score</b>. Your README out of 100, with a fix for every miss. Same README, same score.<br>
-<a href="https://readme.flisk.si/">Score your README →</a>
+<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-readme">Score your README →</a>
 </td>
 </tr>
 </table>
