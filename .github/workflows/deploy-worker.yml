@@ -125,6 +125,12 @@ jobs:
         if: inputs.database
         working-directory: ${{ inputs.directory }}
         run: BUNX="$(command -v bunx)" node "$RUNNER_TEMP/flisk-deploy/scripts/d1-apply.mjs"
+      # The commit this deploy ships, read from the checkout (not from the event, so a re-run of an old run tags what it really deployed).
+      # `wrangler deploy --tag` stores it on the Worker version; a Worker with a [version_metadata] binding can read it back
+      # (env.CF_VERSION_METADATA.tag) and send it with its traces, so a trace row names the deploy it came from.
+      - name: Commit being deployed
+        id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Deploy, check the live address and roll back if broken
         uses: flisk-sh/.github/actions/safe-deploy@main
         with:
@@ -133,6 +139,6 @@ jobs:
           working-directory: ${{ inputs.directory }}
           wrangler: bunx wrangler@4
           deploy: |
-            for i in 1 2 3; do bunx wrangler@4 deploy && exit 0; sleep $((i * 20)); done
+            for i in 1 2 3; do bunx wrangler@4 deploy --tag "${{ steps.commit.outputs.sha }}" && exit 0; sleep $((i * 20)); done
             exit 1
           drill: ${{ inputs.drill }}
