@@ -6,7 +6,7 @@
 
 Paste `github.com/you/your-repo`. In a few seconds you get your README's score out of 100 and a fix for every miss. No install, no sign-up.
 
-<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=hero-readme"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A, with a button to fix every miss" width="560"></a>
+<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=hero-readme"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A, and the README itself with a numbered mark at each line to fix" width="560"></a>
 
 ---
 
@@ -69,12 +69,12 @@ Each card is a real run: what was typed, and what came back. All free, no sign-u
 <a href="https://pages.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-pages">Publish yours →</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://citable.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-citable"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, all 7 answer engines allowed" width="100%"></a>
+<a href="https://citable.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-citable"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, and the page as an AI crawler receives it" width="100%"></a>
 <br><b>Citable</b>. Can ChatGPT, Claude and Perplexity cite your site? One check per crawler, with the fix.<br>
 <a href="https://citable.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-citable">Check your site →</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-readme"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A" width="100%"></a>
+<a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-readme"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, with a numbered mark at each line to fix" width="100%"></a>
 <br><b>README Score</b>. Your README out of 100, with a fix for every miss. Same README, same score.<br>
 <a href="https://readme.flisk.si/?utm_source=github&amp;utm_medium=org-profile&amp;utm_campaign=card-readme">Score your README →</a>
 </td>
