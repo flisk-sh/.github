@@ -2,6 +2,8 @@
 # rolls back when the deploy broke it (docs/adr/0001-release-and-rollback.md). A commit that fails
 # the tests or needs a database change nothing can apply is never deployed. CLOUDFLARE_API_TOKEN is made and replaced by
 # flisk-sh/secrets; CLOUDFLARE_ACCOUNT_ID is an organization secret. Database rules: scripts/d1-apply.mjs.
+# What only works once the new Worker exists (setting its secrets, checking another host) goes in after_deploy, with at
+# most one extra secret (AFTER_DEPLOY_SECRET, named by after_deploy_secret_name). Nothing changes for a caller that sets neither.
 #
 # A caller is the whole setup (the rotator then finds it and supplies the token by itself):
 #   on:
@@ -55,10 +57,23 @@ on:
         description: GitHub environment that holds CLOUDFLARE_API_TOKEN. Empty means a repository secret.
         type: string
         default: ""
+      after_deploy:
+        description: >-
+          Command run at the repository root once the deploy passed its live check, for what needs the new Worker to exist
+          (its secrets, a check on another host). A failure turns the run red; it does not roll the deploy back.
+        type: string
+        default: ""
+      after_deploy_secret_name:
+        description: Environment variable name the AFTER_DEPLOY_SECRET secret is given to the after_deploy command under
+        type: string
+        default: ""
     secrets:
       CLOUDFLARE_API_TOKEN:
         required: false
       CLOUDFLARE_ACCOUNT_ID:
+        required: false
+      AFTER_DEPLOY_SECRET:
+        description: One more secret for the after_deploy command only, under the name after_deploy_secret_name
         required: false
 
 permissions:
@@ -142,3 +157,19 @@ jobs:
             for i in 1 2 3; do bunx wrangler@4 deploy --tag "${{ steps.commit.outputs.sha }}" && exit 0; sleep $((i * 20)); done
             exit 1
           drill: ${{ inputs.drill }}
+      - name: After the deploy
+        if: inputs.after_deploy != ''
+        env:
+          AFTER: ${{ inputs.after_deploy }}
+          SECRET_NAME: ${{ inputs.after_deploy_secret_name }}
+          SECRET_VALUE: ${{ secrets.AFTER_DEPLOY_SECRET }}
+        run: |
+          if [ -n "$SECRET_NAME" ]; then
+            # Only a plain name of its own: it must not replace PATH, the deploy token or anything the shell reads.
+            if ! [[ "$SECRET_NAME" =~ ^[A-Z][A-Z0-9_]{2,63}$ ]] || [[ "$SECRET_NAME" =~ ^(PATH|HOME|SHELL|BASH_ENV|ENV|IFS|CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID|GITHUB_.*|RUNNER_.*|LD_.*|NODE_OPTIONS|BUN_.*)$ ]]; then
+              echo "::error::after_deploy_secret_name \"$SECRET_NAME\" is not allowed"; exit 1
+            fi
+            export "$SECRET_NAME=$SECRET_VALUE"
+          fi
+          unset SECRET_VALUE SECRET_NAME
+          bash -eo pipefail -c "$AFTER"
