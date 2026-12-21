@@ -39,34 +39,34 @@ Free and no sign-up needed. Each picture is the real product, and the Citable an
 <td width="33%" valign="top">
 <a href="https://chat.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/chat.jpg" alt="Flisk Chat: a prompt box and example ideas" width="100%"></a>
 <br><b><a href="https://chat.flisk.si/">Flisk Chat</a></b><br>
-<sub>Describe a website or app. It runs on a real computer and gives you a live link.</sub>
+Describe a website or app. It runs on a real computer and gives you a live link.
 </td>
 <td width="33%" valign="top">
 <a href="https://code.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/code.jpg" alt="Flisk Code asking for approval before it edits a file" width="100%"></a>
 <br><b><a href="https://code.flisk.si/">Flisk Code</a></b><br>
-<sub>A coding agent on your machine that asks before it changes anything, and can undo.</sub>
+A coding agent on your machine that asks before it changes anything, and can undo.
 </td>
 <td width="33%" valign="top">
 <a href="https://pages.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/pages.jpg" alt="Pages: a live space at pages.flisk.si/@user" width="100%"></a>
 <br><b><a href="https://pages.flisk.si/">Pages</a></b><br>
-<sub>Your agent builds a page. One command makes it a link at pages.flisk.si/@you.</sub>
+Your agent builds a page. One command makes it a link at pages.flisk.si/@you.
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
 <a href="https://citable.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/citable.jpg" alt="Citable checking flisk.sh: 100 out of 100, every answer engine allowed" width="100%"></a>
 <br><b><a href="https://citable.flisk.si/">Citable</a></b><br>
-<sub>Can ChatGPT, Claude and Perplexity cite your site? A check per crawler, with the fix.</sub>
+Can ChatGPT, Claude and Perplexity cite your site? A check per crawler, with the fix.
 </td>
 <td width="33%" valign="top">
 <a href="https://readme.flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/readme.jpg" alt="README Score for flisk-sh/flisk-cli: 90 out of 100, grade A" width="100%"></a>
 <br><b><a href="https://readme.flisk.si/">README Score</a></b><br>
-<sub>Your README out of 100, with a fix for every miss. Same README, same score.</sub>
+Your README out of 100, with a fix for every miss. Same README, same score.
 </td>
 <td width="33%" valign="top">
 <a href="https://flisk.si/"><img src="https://raw.githubusercontent.com/flisk-sh/.github/main/profile/products/all.jpg" alt="flisk.si: every Flisk product on one page" width="100%"></a>
 <br><b><a href="https://flisk.si/">Everything we build</a></b><br>
-<sub>Every product, plugin, template and example from the Flisk team, on one page.</sub>
+Every product, plugin, template and example from the Flisk team, on one page.
 </td>
 </tr>
 </table>
