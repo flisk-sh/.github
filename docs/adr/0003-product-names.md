@@ -8,7 +8,7 @@
 | For | Name | Address | What is inside |
 |---|---|---|---|
 | Everyone | **Flisk** | flisk.si | Search, Maps, Translate, Videos, Library, Games, Studio, Chat |
-| People who sell something | **Flisk Business** | business.flisk.si (not built yet) | Founder, Grow. Ads later |
+| People who sell something | **Flisk Business** | business.flisk.si (live since 2026-12-22) | Founder, Grow. Ads later |
 | Developers | **Flisk Platform** | platform.flisk.si | Ship, Inference, Fleet, Analytics, Traces, Connectors, the checks, Code, Browser, the CLI |
 
 ## Context

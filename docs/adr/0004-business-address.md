@@ -35,5 +35,5 @@ The full word is also what others use. Of 14 companies checked on 2026-12-22, 9 
 ## Consequences
 
 - The address is a little long. We accept that, because everyone understands it.
-- business.flisk.si is not built yet. It is step 4 in ADR-0003. Until then, "For business" can link to Grow.
+- business.flisk.si is live (2026-12-22). It was step 4 in ADR-0003. The "For business" door on flisk.si opens it.
 - Whoever wants a different name or address writes a new ADR first.
