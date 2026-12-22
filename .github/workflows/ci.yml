@@ -115,7 +115,7 @@ jobs:
           case "$PM" in
             bun) bun install --ignore-scripts --frozen-lockfile || bun install --ignore-scripts ;;
             pnpm) corepack enable && pnpm install --ignore-scripts --frozen-lockfile ;;
-            yarn --ignore-scripts) corepack enable; YARN_ENABLE_SCRIPTS=false YARN_ENABLE_SCRIPTS=false yarn install --immutable || yarn install --ignore-scripts --frozen-lockfile ;;
+            yarn) corepack enable; YARN_ENABLE_SCRIPTS=false yarn install --immutable || yarn install --ignore-scripts --frozen-lockfile ;;
             *) if [ -f package-lock.json ]; then npm ci --ignore-scripts; else npm install --ignore-scripts --no-audit --no-fund; fi ;;
           esac
 
