@@ -25,6 +25,8 @@ says how a deploy checks itself and rolls back. This one says how a repository g
 3. **The deploy updates the database** ([`scripts/d1-apply.mjs`](../../scripts/d1-apply.mjs)). `schema.sql` holds
    `CREATE ... IF NOT EXISTS` statements and is applied only when the live database lacks a table, column or index.
    A new column in an existing table goes in `migrations/`, applied once each by `wrangler d1 migrations apply`.
+   A new database needs no work by hand: name it in `wrangler.toml` without a `database_id`. The deploy finds it by its
+   name, or creates it once, in the EU (added 2026-12-22).
 4. **A deploy stops before it starts** when the tests fail, or when the live database still lacks something the code
    expects.
 5. **Database changes are additive.** A rollback returns the code, never the data (ADR-0001), so the version before must
