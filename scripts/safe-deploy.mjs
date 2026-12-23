@@ -84,7 +84,7 @@ export async function probe(base, checks, fetchImpl = fetch) {
         continue;
       }
       const type = tag.match(/\stype=["']?([^"'\s>]*)/)?.[1] ?? "";
-      if (!tag.startsWith("<script") || !/^(|module|(text|application)\/javascript)$/.test(type)) continue;
+      if (!tag.startsWith("<script") || !/^(module|(text|application)\/javascript)?$/.test(type)) continue;
       const wrong = syntaxError(await loaded.text(), { module: type === "module" });
       if (wrong) found.push(`${asset}: ${oneLine(wrong)}`);
     }
