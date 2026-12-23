@@ -1,0 +1,8 @@
+digraph g { rankdir=LR; bgcolor=white; pad=0.3; nodesep=0.5; ranksep=0.7; fontname=Helvetica; fontsize=20; labelloc=t;
+ label="Deploy token TODAY: a new database blocks the deploy\n ";
+ node [shape=box style="rounded,filled" fillcolor=white color="#4a74c9" fontname=Helvetica fontsize=14 margin="0.18,0.1"]; edge [color="#7a7f87" fontname=Helvetica fontsize=12];
+ merge [label="login merges\na new database"]; rot [label="Key job (flisk-sh/secrets)\nsees: needs D1 Write"];
+ age [label="Token 2 days old:\nkept for 58 more days" color="#c0392b" penwidth=2];
+ dep [label="Deploy with the old token\nAuthentication error 10000" color="#c0392b" penwidth=2];
+ old [label="Old login stays live"];
+ merge -> dep; merge -> rot; rot -> age; age -> dep [label="same rights as before"]; dep -> old; }
