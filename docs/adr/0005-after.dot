@@ -1,0 +1,9 @@
+digraph g { rankdir=LR; bgcolor=white; pad=0.3; nodesep=0.5; ranksep=0.7; fontname=Helvetica; fontsize=20; labelloc=t;
+ label="Deploy token PROPOSED: replace it when the needed rights change\n ";
+ node [shape=box style="rounded,filled" fillcolor=white color="#4a74c9" fontname=Helvetica fontsize=14 margin="0.18,0.1"]; edge [color="#7a7f87" fontname=Helvetica fontsize=12];
+ merge [label="login merges\na new database"]; rot [label="Key job\nsees: needs D1 Write"];
+ cmp [label="Do the token's rights\nmatch what is needed?" shape=diamond style=filled color="#2e8b57" penwidth=2];
+ keep [label="Keep it until it is old"];
+ new [label="Make a new token" color="#2e8b57" penwidth=2];
+ dep [label="Start the deploy again\ndatabase created, login live" color="#2e8b57" penwidth=2];
+ merge -> rot; rot -> cmp; cmp -> keep [label="yes"]; cmp -> new [label="no"]; new -> dep; }
