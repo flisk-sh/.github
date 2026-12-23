@@ -1,7 +1,9 @@
 // The logic of the safe-deploy action (actions/safe-deploy): check the live site, note the live version, deploy, check
 // again, and roll back when the site worked before the deploy and is broken after it.
 import { spawnSync } from "node:child_process";
-import { appendFileSync } from "node:fs";
+import { appendFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const VERSION_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const oneLine = (value) => String(value).replace(/[\r\n]+/g, " ");
@@ -18,6 +20,21 @@ export function parseChecks(text) {
       if (!path) throw new Error(`bad check line, want "<path> <status> [text]": ${line}`);
       return { path, status: Number(status), text: expected };
     });
+}
+
+// Why a browser would refuse this script, or "". Node only parses it (--check), it never runs it. A script that does not
+// parse does nothing at all, so the page answers 200 and stays empty (games.flisk.si, 2026-12-23).
+export function syntaxError(source, { module = false } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "safe-deploy-"));
+  try {
+    const file = join(dir, module ? "script.mjs" : "script.cjs");
+    writeFileSync(file, source);
+    const { status, stderr } = spawnSync(process.execPath, ["--check", file], { encoding: "utf8", timeout: 20_000 });
+    // Only a syntax error counts: Node failing for another reason is no proof against the site.
+    return status ? stderr?.match(/^SyntaxError: .*$/m)?.[0] ?? "" : "";
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 // One pass over the checks. Returns the problems (empty: all good). Throws Blocked when Cloudflare would not let us look.
@@ -54,13 +71,22 @@ export async function probe(base, checks, fetchImpl = fetch) {
     const body = await response.text();
     if (text && !body.includes(text)) found.push(`${path}: the page does not contain ${text}`);
     // The page's own scripts and stylesheets: a deploy that loses one leaves a page that answers 200 and does not work.
+    // A script that arrives must also parse.
     const assets = [
-      ...body.matchAll(/<script\b[^>]*\ssrc="(\/(?!\/)[^"]*)"/g),
+      ...body.matchAll(/<script\b[^>]*\ssrc="(\/(?!\/)[^"]*)"[^>]*>/g),
       ...body.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*\shref="(\/(?!\/)[^"]*)"/g),
     ];
-    for (const [, asset] of assets) {
+    for (const [tag, asset] of assets) {
       const loaded = await get(asset);
-      if (loaded && loaded.status !== 200) found.push(`${asset}: ${loaded.status}, expected 200`);
+      if (!loaded) continue;
+      if (loaded.status !== 200) {
+        found.push(`${asset}: ${loaded.status}, expected 200`);
+        continue;
+      }
+      const type = tag.match(/\stype=["']?([^"'\s>]*)/)?.[1] ?? "";
+      if (!tag.startsWith("<script") || !/^(|module|(text|application)\/javascript)$/.test(type)) continue;
+      const wrong = syntaxError(await loaded.text(), { module: type === "module" });
+      if (wrong) found.push(`${asset}: ${oneLine(wrong)}`);
     }
   }
   return found;

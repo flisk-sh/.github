@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { check, parseChecks, probe, safeDeploy } from "./safe-deploy.mjs";
+import { check, parseChecks, probe, safeDeploy, syntaxError } from "./safe-deploy.mjs";
 
 const V1 = "11111111-1111-1111-1111-111111111111";
 const URL_ = "https://site.example";
@@ -13,7 +13,7 @@ function world({ next = "good", before = "good", deployFails = false, statusFail
     const path = new URL(url).pathname;
     if (state.live === "blocked") return new Response("", { status: 403, headers: { "cf-mitigated": "challenge" } });
     if (state.live === "down") return new Response("boom", { status: 500 });
-    if (path === "/app.js") return new Response("", { status: state.live === "no-script" ? 404 : 200 });
+    if (path === "/app.js") return new Response(state.live === "bad-script" ? "render(1));" : "render(1);", { status: state.live === "no-script" ? 404 : 200 });
     if (path === "/login") return new Response(null, { status: 302, headers: { location: "https://login.example/start" } });
     return new Response('<h1>Hi</h1><script src="/app.js"></script><script src="https://elsewhere/x.js"></script>');
   };
@@ -47,7 +47,7 @@ test("a good deploy stays", async () => {
   assert.equal(w.rolledBack(), false);
 });
 
-for (const next of ["down", "no-script"]) {
+for (const next of ["down", "no-script", "bad-script"]) {
   test(`a deploy that leaves the site ${next} is rolled back and the run fails`, async () => {
     const w = world({ next });
     assert.equal(await w.deploy(), 1);
@@ -112,6 +112,18 @@ test("one bad answer while a version spreads is retried", async () => {
     return w.fetchImpl(url);
   };
   assert.equal(await check(URL_, parseChecks("/ 200"), { fetchImpl: flaky, sleep: async () => {}, log: () => {} }), "ok");
+});
+
+test("a script is parsed the way the page loads it, and never run", () => {
+  assert.match(syntaxError("f(1));"), /^SyntaxError/);
+  assert.equal(syntaxError("process.exit(1)"), "");
+  assert.equal(syntaxError('import x from "/x.js"; await x();', { module: true }), "");
+  assert.match(syntaxError('import x from "/x.js";'), /^SyntaxError/);
+});
+
+test("a script tag that holds no JavaScript is not parsed", async () => {
+  const fetchImpl = async (url) => new Response(new URL(url).pathname === "/" ? '<script type="importmap" src="/map.json"></script><script type="module" src="/m.js"></script>' : url.endsWith("map.json") ? '{"imports":{}}' : "await f();");
+  assert.deepEqual(await probe(URL_, parseChecks("/ 200"), fetchImpl), []);
 });
 
 test("no answer is a problem, and its message stays on one line", async () => {

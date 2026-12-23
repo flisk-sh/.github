@@ -24,7 +24,9 @@ A check in a job of its own can report a bad deploy, but cannot undo it.
    flisk-sh/secrets finds repositories by exactly that, and starts their deploy by `repository_dispatch`
    ([ADR-0028 there](https://github.com/flisk-sh/secrets/blob/main/docs/adr/0028-a-new-token-starts-its-deploy.md)).
 3. **The repository says what "works" means**, one line per check: path, status, and for a 200 a text the page must contain
-   or for a redirect where it goes. The page's own scripts and stylesheets are checked too. Use text that only a broken
+   or for a redirect where it goes. The page's own scripts and stylesheets are checked too: they must load, and a script must parse (a script that does not
+   leaves an empty page that answers 200, which happened to games.flisk.si on 2026-12-23). Errors that show only while a
+   page runs are found by GEL's site watch ([ADR 0026 there](https://github.com/flisk-sh/gel/blob/main/docs/adr/0026-gel-opens-every-live-site-in-a-browser.md)). Use text that only a broken
    page would lack (a sign-in link, a form), not marketing copy that a redesign changes.
 4. **No rollback on doubt.** Not when the site already failed before the deploy, not when Cloudflare challenges or rate
    limits the runner, and not when the live version cannot be read. Each of these ends with a warning or an error that says
