@@ -10,11 +10,11 @@ After ADR-0010 the five templates were merged, and the owner was asked to press 
 
 ## Decision
 
-1. **A template releases itself after each merge that changes what a person gets.** Its `verify` workflow builds and tests the app on `main`, and then calls [`template-release.yml`](../../.github/workflows/template-release.yml) here. The commits since the last tag set the version: `feat` is a minor release, a breaking change a major one, anything else a patch.
+1. **A template releases itself after each merge that changes what a person gets.** Its `verify` workflow tests the app and starts it with `flisk up` on `main`, and then calls [`template-release.yml`](../../.github/workflows/template-release.yml) here. The commits since the last tag set the version: `feat` is a minor release, a breaking change a major one, anything else a patch.
 2. **Upkeep is not a release.** GEL pins, workflows, `docs/` and the documents about the repository are left out ([`UPKEEP`](../../scripts/template-auto-release.mjs)).
 3. **Only the tested commit is released.** When `main` has moved on, the run of the newer commit releases both.
 4. **The version is the tag.** `package.json` keeps the version of the app a person starts with, so nothing is pushed to `main` and the repository's own `GITHUB_TOKEN` is enough.
-5. **GEL moves the versions in flisk-cli.** The `template-tags` producer of `Batch org changes` in flisk-sh/gel writes the newest releases into `examples/byo/templates.json`. flisk-cli's own checks decide whether that merges.
+5. **GEL moves the versions in flisk-cli.** The `template-tags` producer of `Batch org changes` in flisk-sh/gel writes the newest releases into `examples/byo/templates.json`. flisk-cli's checks do not start the templates, so the producer takes only a release whose commit passed `flisk up` in the template's repository.
 
 ## Considered options
 

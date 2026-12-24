@@ -1,5 +1,5 @@
 # Releases a starter template (flisk-template-*) by itself when something a person gets from it changed (ADR-0011).
-# Call it from the template's own workflow, after the job that builds and tests the app, on a push to main only.
+# Call it from the template's own workflow, after the jobs that test the app and start it with `flisk up`, on a push to main only.
 # Only the calling repository's GITHUB_TOKEN is used. Callers use @main (the org's own workflows are trusted by GEL's
 # pinned-actions), so no pin ever needs moving.
 name: Release a template (reusable)
