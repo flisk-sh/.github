@@ -1,0 +1,58 @@
+# Releases a starter template (flisk-template-*) by itself when something a person gets from it changed (ADR-0011).
+# Call it from the template's own workflow, after the job that builds and tests the app, on a push to main only.
+# Only the calling repository's GITHUB_TOKEN is used. Callers use @main (the org's own workflows are trusted by GEL's
+# pinned-actions), so no pin ever needs moving.
+name: Release a template (reusable)
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Release if the template changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: template-release-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The commit of this workflow file itself, so the script always matches it.
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .flisk-release
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Plan
+        id: plan
+        run: |
+          set -euo pipefail
+          mv .flisk-release "$RUNNER_TEMP/flisk-release"
+          # Only the commit this run tested may be released. When main moved on, the run of the newer commit releases both.
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            echo "main is no longer at $GITHUB_SHA: the newer run releases it"
+            exit 0
+          fi
+          plan=$(node "$RUNNER_TEMP/flisk-release/scripts/template-auto-release.mjs" plan)
+          echo "$plan"
+          echo "release=$(jq -r .release <<<"$plan")" >> "$GITHUB_OUTPUT"
+          echo "version=$(jq -r '.version // ""' <<<"$plan")" >> "$GITHUB_OUTPUT"
+      - name: Tag and release
+        if: steps.plan.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes

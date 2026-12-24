@@ -28,5 +28,5 @@ The owner opened Flisk as a React developer, looked for a project to start from 
 ## Consequences
 
 - The app no longer follows a new scaffold by itself. A new major version of a framework is work for us.
-- flisk-cli pins these templates to tag `v1.0.0` in `examples/byo/templates.json` and keeps getting the old form until that tag is moved.
+- flisk-cli pins these templates to a tag in `examples/byo/templates.json`. [ADR-0011](0011-a-template-releases-itself.md) says how that tag moves.
 - The larger examples (SaaS, restaurant, shop and others) are several services started by `flisk up`. This ADR does not change them.
