@@ -142,16 +142,15 @@ Bad:
 ## Order of work
 
 1. **Count.** Done on 2026-12-24, see *Traces*. No fix rule is worth writing yet. (No ADR.)
-2. **connectors ADR:** services read Platform's projects, and what happens to Business's own site list; the practice account. The owner reviews it before any code.
-3. **traces ADR:** error groups, the read key, what an error may contain.
-4. **gel ADR:** the shared client, its guard, and Trace watch. portal-template then connects the client for Business and Platform.
-5. **learn ADR and content:** the five parts, the request id, the step answers, and the short Business course.
-6. **Build**, in the order shared part first: GEL client, Traces groups, Platform id and project read, Learn labs.
-7. **First student.** An agent takes the course from start to end and the owner reads what Traces shows.
+2. **Connect products first.** Most products send nothing, so there is nothing to group yet. A connectors ADR says how an app reports without a key; the owner reviews it before any code. Then the shared client in GEL, and Learn, Platform, Business and Ship. Then the other services that Platform shows.
+3. **connectors ADR:** services read Platform's projects, and what happens to Business's own site list; the practice account. This can go on next to step 2.
+4. **learn ADR and content:** the five parts, the request id, the step answers, and the short Business course.
+5. **First student.** An agent takes the course from start to end and the owner reads what Traces shows.
+6. **Error groups and Trace watch,** with a traces ADR and a gel ADR, when there are real errors to group.
 
 ## Decided by the owner (2026-12-24)
 
 - The fixer is a GEL job, working name Trace watch, and no new product or bot.
-- The order of work above, starting with the count.
+- The order of work above: the count first (done), then connecting products before groups and Trace watch.
 
 Still open, each in its own ADR: who owns the shared project and which practice account (connectors), and whether learners report on products that are not finished (learn).
