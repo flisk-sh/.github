@@ -1,0 +1,11 @@
+digraph g { rankdir=LR; bgcolor=white; pad=0.3; nodesep=0.45; ranksep=0.7; fontname=Helvetica; fontsize=20; labelloc=t;
+ node [shape=box style="rounded,filled" fillcolor=white color="#4a74c9" fontname=Helvetica fontsize=14 margin="0.18,0.1"]; edge [color="#7a7f87" fontname=Helvetica fontsize=12];
+ label="ASKED: every lab step is a test of a product, and a failure reaches its repository\n ";
+ node [color="#2e8b57" penwidth=2];
+ learner [label="A learner\n(first: Claude, on a practice account)"]; lab [label="Learn lab step\n\"use Ship from your project\""];
+ plat [label="Flisk Platform\none project, read by the\nservices that want it"]; svc [label="A service\n(Ship, Inference, Fleet ...)"];
+ traces [label="Flisk Traces\nerror groups: first seen, count,\nstate, repository"]; watch [label="GEL job: Trace watch\ngroups, no model"];
+ revert [label="Errors began with a deploy:\nrevert pull request"]; issue [label="Anything else:\none entry per group\nin the fix list"]; done [label="Proof: the group\nstops growing"];
+ report [label="Step result kept by Learn:\nworked / failed / could not try"];
+ learner -> lab; lab -> plat [label="request id +\nlab and step"]; plat -> svc [label="signed call,\nsame id"]; svc -> traces [label="shared client\nfrom GEL"]; lab -> report; report -> traces [label="a product failed\n(not a wrong answer)"];
+ traces -> watch [label="every 6 hours"]; watch -> revert; watch -> issue; revert -> done; issue -> done; }
