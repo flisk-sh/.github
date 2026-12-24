@@ -1,6 +1,6 @@
 # ADR-0006: The Platform course is how Flisk finds its own bugs
 
-- Status: Proposed (2026-12-24). A draft for the owner. Nothing here is built.
+- Status: Accepted (2026-12-24). Nothing here is built yet.
 - Date: 2026-12-24
 - About: [learn](https://github.com/flisk-sh/learn), [platform](https://github.com/flisk-sh/platform), [traces](https://github.com/flisk-sh/traces), [gel](https://github.com/flisk-sh/gel) and [connectors](https://github.com/flisk-sh/connectors). This ADR is the map. Each repository gets its own ADR for its part (see *Order of work*).
 
@@ -132,9 +132,9 @@ Bad:
 6. **Build**, in the order shared part first: GEL client, Traces groups, Platform id and project read, Learn labs.
 7. **First student.** An agent takes the course from start to end and the owner reads what Traces shows.
 
-## The owner decides
+## Decided by the owner (2026-12-24)
 
-- The name. This ADR says "a GEL job called Trace watch" and no new product.
-- Whether Platform owns the shared project.
-- Which practice account.
-- Whether the course may ask a learner to report on products that are not finished.
+- The fixer is a GEL job, working name Trace watch, and no new product or bot.
+- The order of work above, starting with the count.
+
+Still open, each in its own ADR: who owns the shared project and which practice account (connectors), and whether learners report on products that are not finished (learn).
