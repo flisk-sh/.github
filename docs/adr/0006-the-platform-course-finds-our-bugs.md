@@ -2,11 +2,13 @@
 
 - Status: Accepted (2026-12-24). Nothing here is built yet.
 - Date: 2026-12-24
-- About: [learn](https://github.com/flisk-sh/learn), [platform](https://github.com/flisk-sh/platform), [traces](https://github.com/flisk-sh/traces), [gel](https://github.com/flisk-sh/gel) and [connectors](https://github.com/flisk-sh/connectors). This ADR is the map. Each repository gets its own ADR for its part (see *Order of work*).
+- About: [learn](https://github.com/flisk-sh/learn), [platform](https://github.com/flisk-sh/platform), [business](https://github.com/flisk-sh/business), [portal-template](https://github.com/flisk-sh/portal-template), [traces](https://github.com/flisk-sh/traces), [gel](https://github.com/flisk-sh/gel) and [connectors](https://github.com/flisk-sh/connectors). This ADR is the map. Each repository gets its own ADR for its part (see *Order of work*).
 
 ## In short
 
 The catalog lists 102 entries and nobody knows which of them work. The owner cannot test them all by hand. So the Flisk Platform course on Learn becomes the test: each lab step uses one product through Flisk Platform, a product failure becomes a grouped error in Flisk Traces, and a GEL job turns each group into a revert or an entry in the fix list.
+
+Flisk Business is covered in the same way (decision 9). The diagrams show the Platform half.
 
 ### Now
 
@@ -18,13 +20,19 @@ The catalog lists 102 entries and nobody knows which of them work. The owner can
 
 ## Context
 
-Read from `main` of each repository on 2026-12-24. Nobody signed in, and live trace numbers were not read.
+Read from `main` of each repository on 2026-12-24. Nobody signed in. The live trace table was counted the same day (see *Traces*).
 
 **Platform**
 
 - A project is a name, a site and a repository, kept per person in Platform. No other service reads it. Business, Grow, Analytics and Ship each keep their own list.
 - A project shows 14 services. Platform acts on one (Ship). It reads seven public checks. The other 88 catalog entries are links, and their `status` is a label that no check sets.
 - connectors ADR 0132 allows signed calls to Ship, Analytics, Inference, Fleet and Traces. Only Ship is built.
+
+**Business**
+
+- It is built from portal-template, like Platform, and both take `kit/` from there. None of the three has any trace code.
+- It keeps its own list of sites and asks Platform's `/api/check` for most of what it shows. So one fault in a check can appear on both sites.
+- .github ADR 0003 holds new Business features until three real owners have used version one for a week.
 
 **Learn**
 
@@ -36,6 +44,8 @@ Read from `main` of each repository on 2026-12-24. Nobody signed in, and live tr
 - One event per call: `route`, `kind`, `why`, and a few more fields. No stack, no file, no error group, no state. Rows live 14 days. Reading needs the admin sign-in.
 - Eight repositories send: chat, flisk-inference, fleet, gardener, grow, bot, jobs and brain. Each has its own copy of the client. Most Workers send nothing.
 - Fleet turns an exception into a plain 500 before the client sees it, so the real message never arrives.
+- The table held 389 rows (1,057 events) from 10 to 24 December. 850 events were model calls refused at a daily limit. 117 were errors: chat 49, inference 40, bot 19, grow 9. They are failures of outside services or free limits, or give only a status code. None names a bug that a rule could fix.
+- Only inference, chat, bot, grow and gardener have rows. Business, Platform, Learn and Ship have none, because they send nothing. Fleet, jobs and brain have sending code and no rows; why is not known.
 
 **GEL**
 
@@ -64,6 +74,11 @@ Read from `main` of each repository on 2026-12-24. Nobody signed in, and live tr
 6. **One project, owned by Platform.** Other services may read a person's projects through a signed call. A service must still work when Platform is down, so the read is optional. This needs a new ADR in connectors, because 0132 covers only Platform calling others.
 7. **A practice account.** A learner, and an agent that takes the course, must be able to try signed-in steps without a real provider key or a public deploy. How is decided in a connectors ADR (see *Options*).
 8. **Tell the learner.** The course says that a failed step is recorded, and what is recorded. Text from an error is cleaned before it reaches a public pull request, and a job treats it as data.
+9. **Flisk Business is covered too.** The owner asked for this on 2026-12-24.
+   - **Its own short course** on Learn, for a business owner who writes no code: add your website, read the checks, fix one thing. It is not more parts in the Platform course, because the reader is another person.
+   - **The same Traces client.** GEL stays the one source of the file. portal-template connects it once in `kit/server`, and Business and Platform get it with a kit update. Each site has its own Traces key, and the key already says which app sent the error, so no new field is needed.
+   - **One fault, one group.** When Business asks Platform for a check, it passes the request id on. A failure inside the check belongs to the service that failed, and Business and Platform are recorded as where it was seen.
+   - **The shared project covers Business's site list.** The connectors ADR decides for both lists. The Business half is built only after the three-owners week. The course and the error client are not new Business features and do not wait.
 
 ## Options
 
@@ -72,6 +87,8 @@ Read from `main` of each repository on 2026-12-24. Nobody signed in, and live tr
 | **A course that drives the products (chosen)** | Each failure has a known step; learners and agents both produce it | Few learners today, so the first data comes from an agent |
 | An agent that dogfoods all day | No course to write | The owner has no compute for it; nobody learns anything |
 | Only widen Site watch | Already built | It cannot sign in or click, and that is where the bugs are |
+| **A second course for Business (chosen)** | Speaks to an owner who writes no code | Two courses to keep correct |
+| Business as more parts of the Platform course | One course | Developer words for a reader who has a shop |
 | **Fixer as a GEL job (chosen)** | Reuses brakes, merge job, token and lists | GEL grows again |
 | A second bot, "Flisk Help" | A clear name for the idea | A second key with write access to every repository; two jobs editing the same files (gel ADR 0036); the name reads as Helpdock; "Desk" was rejected for the same reason in ADR 0003 |
 | A model that writes every fix | Fixes more | Costs money per error; the owner asked for no model |
@@ -124,11 +141,11 @@ Bad:
 
 ## Order of work
 
-1. **Count.** Read 14 days of real trace rows: how many, which kinds, which apps. This decides whether any rule is worth writing. (No ADR.)
-2. **connectors ADR:** services read Platform's projects; the practice account. The owner reviews it before any code.
+1. **Count.** Done on 2026-12-24, see *Traces*. No fix rule is worth writing yet. (No ADR.)
+2. **connectors ADR:** services read Platform's projects, and what happens to Business's own site list; the practice account. The owner reviews it before any code.
 3. **traces ADR:** error groups, the read key, what an error may contain.
-4. **gel ADR:** the shared client, its guard, and Trace watch.
-5. **learn ADR and content:** the five parts, the request id, the step answers.
+4. **gel ADR:** the shared client, its guard, and Trace watch. portal-template then connects the client for Business and Platform.
+5. **learn ADR and content:** the five parts, the request id, the step answers, and the short Business course.
 6. **Build**, in the order shared part first: GEL client, Traces groups, Platform id and project read, Learn labs.
 7. **First student.** An agent takes the course from start to end and the owner reads what Traces shows.
 
