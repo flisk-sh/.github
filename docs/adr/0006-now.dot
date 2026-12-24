@@ -1,0 +1,11 @@
+digraph g { rankdir=LR; bgcolor=white; pad=0.3; nodesep=0.45; ranksep=0.7; fontname=Helvetica; fontsize=20; labelloc=t;
+ node [shape=box style="rounded,filled" fillcolor=white color="#4a74c9" fontname=Helvetica fontsize=14 margin="0.18,0.1"]; edge [color="#7a7f87" fontname=Helvetica fontsize=12];
+ label="NOW: a bug in a product is found by luck\n ";
+ owner [label="The owner\nruns a dogfood session by hand"]; learner [label="A learner on Learn\nreads the Platform course\n(3 lessons, no lab)"];
+ plat [label="Flisk Platform\nproject = site + repo\n14 services shown"]; ship [label="Ship\nthe only service\nPlatform can act on"];
+ seven [label="7 public checks\n(Citable, README Score ...)"]; links [label="88 other catalog entries\nlinks only, never checked" color="#c0392b" penwidth=2];
+ other [label="Business, Grow, Analytics, Ship\neach keeps its own list\nof sites or repos" color="#c0392b" penwidth=2];
+ traces [label="Flisk Traces\n8 apps send, no groups\nread by one admin page"]; lost [label="Most errors\nstay in a Worker log\nfor 7 days, unread" color="#c0392b" penwidth=2];
+ gel [label="GEL Site watch\nopens first pages signed out\nevery 6 hours"]; fix [label="Cloud task\nopens a fix"];
+ owner -> plat [label="when there is time"]; learner -> plat [label="reads about it"]; plat -> ship [label="signed call"]; plat -> seven [label="read"]; plat -> links [style=dashed label="link"];
+ learner -> other [style=dashed label="types the same site again"]; ship -> traces [style=dashed label="sends nothing"]; seven -> lost; links -> lost; gel -> fix [label="broken page"]; traces -> fix [style=invis]; }
