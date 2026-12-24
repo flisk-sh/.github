@@ -6,7 +6,9 @@
 
 ## Context
 
-About 4,300 pull requests were merged in the organisation in the week to 2026-12-24, so a person cannot read them all. On a pull request, CodeRabbit comments, CodeQL and SonarCloud scan, the GEL guards and the tests run, and the [merge job](https://github.com/flisk-sh/gel/blob/main/docs/adr/0006-a-job-merges-green-agent-pull-requests.md) lands it when all is green. No review by Claude was found on any of them.
+About 4,300 pull requests were merged in the organisation in the week to 2026-12-24, so a person cannot read them all. On a pull request CodeQL and SonarCloud scan, the GEL guards and the tests run, and the [merge job](https://github.com/flisk-sh/gel/blob/main/docs/adr/0006-a-job-merges-green-agent-pull-requests.md) lands it when all is green.
+
+**Almost nothing is read by a reviewer that understands the change.** CodeRabbit is installed and comments everywhere, but the comment says that it does not review repositories with fewer than 10 stars. Of 4,385 pull requests opened from 2026-12-17 to 2026-12-24 it reviewed 3 (GitHub search, `reviewed-by:app/coderabbitai`). No comment by Claude's GitHub app was found on any pull request.
 
 Anthropic's hosted Code Review [needs a Team or Enterprise plan](https://code.claude.com/docs/en/code-review.md). Claude in GitHub Actions needs an API key that is billed per use. The `/code-review` command works in a session on any plan.
 
@@ -26,6 +28,6 @@ Anthropic's hosted Code Review [needs a Team or Enterprise plan](https://code.cl
 
 ## Consequences
 
-- The session that wrote the code also starts its review. CodeRabbit and the scanners stay as the second opinion.
+- The session that wrote the code also starts its review, and in most repositories there is no second reviewer, only scanners and tests. That is weaker than what Boris describes, where reviews run in CI.
 - Nothing forces the command to run. If bugs that it would have found keep landing, make it a check.
 - Contributors' pull requests keep their own rules ([gel ADR 0032](https://github.com/flisk-sh/gel/blob/main/docs/adr/0032-approved-contributor-pull-requests-merge-by-themselves.md)).

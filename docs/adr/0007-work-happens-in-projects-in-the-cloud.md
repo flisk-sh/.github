@@ -14,10 +14,10 @@ Much of the setup Boris describes was already here:
 |---|---|
 | 4. Claude can check its work | Browser tests, `Site watch`, and deploys that roll back |
 | 5. Routines | GEL's scheduled jobs and the claude.ai cloud tasks |
-| 9. Automated review and merging | CodeRabbit, CodeQL, SonarCloud, GEL guards and the merge job |
+| 9. Automated approval and merging | CodeQL, SonarCloud, GEL guards and the merge job |
 | 10. Optimising | `ci-trim` and the batch branch for CI minutes |
 
-What was missing is one place to start work, written principles, and weekly upkeep.
+What was missing is one place to start work, written principles, weekly upkeep, and a review of the change itself ([ADR-0009](0009-claude-reviews-and-the-merge-job-approves.md)).
 
 ## Decision
 
