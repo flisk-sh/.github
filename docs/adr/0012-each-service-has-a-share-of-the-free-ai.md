@@ -30,8 +30,9 @@ The limits we had could not prevent it:
 
 2. **A call is counted before it runs, by an estimate, and corrected by the tokens the answer reports.** A day that has reached its share is refused, so a service can end over it by about one call.
 3. **A counter that fails lets the call through.** Cloudflare's own limit still holds.
-4. **A person is told what happened:** that today's free part is used up and when it is back, never a 502.
-5. **A new service that uses Workers AI gets a row here first.** The rows must stay under 10,000 together.
+4. **Inside Chat, homework from photos keeps to the first half of the share (650).** It asks free OpenRouter models first, and Workers AI only when they are busy. One long answer can cost about 240 neurons, so without this rule six of them would use up all of Chat's share. Each is counted at its longest before it runs, so many at once cannot pass the half either. The other half stays for voice, backup answers and pictures.
+5. **A person is told what happened:** that today's free part is used up and when it is back, never a 502.
+6. **A new service that uses Workers AI gets a row here first.** The rows must stay under 10,000 together.
 
 ## Considered options
 
