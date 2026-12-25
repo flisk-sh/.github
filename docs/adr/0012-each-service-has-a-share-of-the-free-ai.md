@@ -1,6 +1,6 @@
 # ADR-0012: Each service has a share of the free Workers AI allowance
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-25
 
 ## Context
