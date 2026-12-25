@@ -45,6 +45,8 @@ The limits we had could not prevent it:
 
 - Inference reaches its ceiling earlier than its old limits allowed. Chat, the agent and the guest AI then answer from the free OpenRouter models; speech, pictures and vision wait until 00:00 UTC.
 - Translate does about 75 short new translations a day, or 8 to 10 long ones. Kept translations do not count.
+- Wolf, the free AI that answers first in Chat, runs in Inference and counts there. Chat's share is for what Chat itself asks Workers AI: a backup answer is about 150 neurons for a plain question and 300 with all the rules.
+- Homework from photos is on for everybody since 2026-12-25.
 - What a quiet service does not use is not given to a busy one.
 - The shares are a first guess. After a week, compare them with the numbers in the Cloudflare dashboard.
 - The shares hold only once all four services have the change.
