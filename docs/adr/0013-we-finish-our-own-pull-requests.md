@@ -23,7 +23,7 @@ Threads also stopped with a question to the owner and waited for hours, although
 
 - **Each pull request belongs only to the thread that opened it.** Rejected: threads end, and then nobody has it.
 - **The owner decides on each conflict.** Rejected by the owner.
-- **Merge by hand when the job is slow.** Rejected: on this day a pull request of Chat was merged by hand while its tests were still running. They passed later, but nothing had made sure of that.
+- **Merge by hand when the job is slow.** Rejected: on this day a pull request of Chat was merged without the job while its tests were still running. They passed later, but nothing had made sure of that.
 
 ## Consequences
 
