@@ -10,7 +10,7 @@ GitHub can refuse a merge until named checks pass. Most of our repositories name
 
 The rule also does not hold for the owner's account, which may always bypass it. Every Claude session works with that account, so in practice the rule binds only outside contributors and bots.
 
-On 2026-12-25 we read the last merged pull requests of 12 repositories, up to 12 in each, 142 in all:
+On 2026-12-25 we read the last merged pull requests of 12 repositories, up to 12 in each, 144 in all:
 
 - 10 were merged while a test, scan or guard was still running: code 616, 621, 622 and 623, pages 410, 411 and 412, flisk-inference 245, flisk-import 188 and founder 207.
 - 2 were merged with a red check: flisk-inference 237 and 238.

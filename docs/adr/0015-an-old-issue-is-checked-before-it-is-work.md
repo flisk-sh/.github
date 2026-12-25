@@ -24,7 +24,7 @@ At least 9 more ask for a `SECURITY.md`, a code of conduct or a pull request tem
 
 ## Considered options
 
-- **Close everything older than a month.** Rejected: 4 of the 18 were real bugs with a small fix.
+- **Close everything older than a month.** Rejected: 5 of the 18 were real and small enough to fix the same day.
 - **Leave them.** Rejected: sessions keep picking up work that is done.
 
 ## Consequences
