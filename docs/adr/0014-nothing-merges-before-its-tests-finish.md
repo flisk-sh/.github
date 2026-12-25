@@ -15,6 +15,8 @@ On 2026-12-25 we read the last merged pull requests of 12 repositories, up to 12
 - 10 were merged while a test, scan or guard was still running: code 616, 621, 622 and 623, pages 410, 411 and 412, flisk-inference 245, flisk-import 188 and founder 207.
 - 2 were merged with a red check: flisk-inference 237 and 238.
 
+**Auto-merge does not help by itself.** It waits only for the checks that the rule requires, so for the guards and not for the tests. On the same day learn 216 and badges 53 were merged this way: auto-merge was on, `gel / GEL guards` passed, and `browser` (learn) and `test` (badges) finished after the merge. All of them passed in the end.
+
 On the same day chat 1198 was merged with failing tests, and chat.flisk.si got no updates for almost an hour.
 
 ## Decision
@@ -23,12 +25,13 @@ On the same day chat 1198 was merged with failing tests, and chat.flisk.si got n
 2. **`CI passed` and `gel / GEL guards` are both required on `main`.**
 3. **Nobody bypasses these two, the owner's account included.** In an emergency the owner switches the rule off in the repository's settings, which leaves a record.
 4. **A workflow that pushes to `main` by itself** (a formula or a version) keeps its right through its own app, not through the owner's account.
-5. **Order:** code, flisk-inference, founder and flisk-import first, then the rest, one repository at a time. chat does its own.
+5. **Order:** code, flisk-inference, founder and flisk-import first, then learn and badges, which use auto-merge, then the rest, one repository at a time. chat does its own.
 
 ## Considered options
 
 - **Ask sessions to wait.** This is the rule today, and the numbers above are the result.
 - **Require every test job by name.** Rejected: renaming a job then blocks every merge until someone changes the settings.
+- **Switch auto-merge off.** Not needed: with `CI passed` required, it waits for the tests too.
 - **Leave it to the merge job.** It waits for green, but a session can merge around it.
 
 ## Consequences
