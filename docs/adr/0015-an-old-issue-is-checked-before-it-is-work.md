@@ -1,6 +1,6 @@
 # ADR-0015: An old issue is checked against today's code before it counts as work
 
-- Status: Proposed
+- Status: Accepted by the owner on 2026-12-25
 - Date: 2026-12-25
 
 ## Context

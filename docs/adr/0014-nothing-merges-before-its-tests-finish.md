@@ -1,6 +1,6 @@
 # ADR-0014: Nothing merges before its own tests finish
 
-- Status: Proposed. It changes who can merge, so it needs the owner's yes.
+- Status: Accepted by the owner on 2026-12-25
 - Date: 2026-12-25
 - Adds to: [ADR-0009](0009-claude-reviews-and-the-merge-job-approves.md)
 
