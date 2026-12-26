@@ -46,6 +46,6 @@ Google's crawler [sends no `Accept-Language`](https://developers.google.com/sear
 ## Consequences
 
 - A visitor who chose nothing can see another language than before. The menu brings English back in one click, for a year.
-- The choice is kept per site. One choice for all of `*.flisk.si` needs the cookie on the shared domain, and flisk.si has to move its own cookie at the same moment, or two cookies with one name disagree. That is a separate step.
+- Since [ADR-0017](0017-one-language-choice-for-every-flisk-si-site.md) one choice counts on every site. Before it: the choice is kept per site. One choice for all of `*.flisk.si` needs the cookie on the shared domain, and flisk.si has to move its own cookie at the same moment, or two cookies with one name disagree. That is a separate step.
 - flisk.si, Platform and Grow keep their own rules until each is moved to this one. A test on flisk.si that forbids a guess changes then.
 - Every new string on a localized site needs its translations.
