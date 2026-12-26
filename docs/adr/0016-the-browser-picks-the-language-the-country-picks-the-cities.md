@@ -1,6 +1,6 @@
 # ADR-0016: The browser picks the language, the country picks the cities
 
-- Status: Proposed. The owner has the choice on a card; nothing is released before the answer
+- Status: Accepted by the owner on 2026-12-26
 - Date: 2026-12-26
 
 ## Context
