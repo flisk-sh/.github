@@ -1,6 +1,6 @@
 # Reusable release gate: a release goes out only when every check on its commit is green.
 # Call it as the first job of a release workflow and make the publish job `needs:` it.
-# It waits for checks still running, then fails on any red one and on a missing required check.
+# It waits for checks still running and tries again when GitHub does not answer, then fails on any red one and on a missing required check.
 name: Release gate (reusable)
 
 on:
@@ -45,12 +45,19 @@ jobs:
         run: |
           deadline=$(( $(date +%s) + WAIT * 60 ))
           while :; do
-            gh api --paginate "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
-              -q '.check_runs[] | [.name, .status, (.conclusion // "")] | @tsv' \
-              | { grep -Ev "^($IGNORE)" || true; } > checks.tsv
-            pending=$(awk -F'\t' '$2 != "completed"' checks.tsv | wc -l | tr -d ' ')
-            if [ "$pending" -eq 0 ] || [ "$(date +%s)" -ge "$deadline" ]; then break; fi
-            echo "waiting for $pending check(s)"; sleep 30
+            # a call that fails can still print some of the checks, so its output counts only when it succeeds
+            if gh api --paginate "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
+              -q '.check_runs[] | [.name, .status, (.conclusion // "")] | @tsv' > all.tsv; then
+              { grep -Ev "^($IGNORE)" all.tsv || true; } > checks.tsv
+              pending=$(awk -F'\t' '$2 != "completed"' checks.tsv | wc -l | tr -d ' ')
+              if [ "$pending" -eq 0 ] || [ "$(date +%s)" -ge "$deadline" ]; then break; fi
+              echo "waiting for $pending check(s)"
+            elif [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "::error::could not read the checks on $SHA from GitHub"; exit 1
+            else
+              echo "could not read the checks from GitHub, trying again"
+            fi
+            sleep 30
           done
           {
             echo "## Release gate for \`${SHA:0:7}\`"

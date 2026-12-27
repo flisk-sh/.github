@@ -1,4 +1,4 @@
-# Runs the unit tests of the scripts the shared workflows use (scripts/*.test.mjs).
+# Runs the unit tests of the scripts the shared workflows use, and of the release gate (scripts/*.test.mjs).
 name: Test scripts
 
 on:
@@ -6,12 +6,14 @@ on:
     paths:
       - "scripts/**"
       - "actions/**"
+      - ".github/workflows/release-gate.yml"
       - ".github/workflows/test-scripts.yml"
   push:
     branches: [main]
     paths:
       - "scripts/**"
       - "actions/**"
+      - ".github/workflows/release-gate.yml"
       - ".github/workflows/test-scripts.yml"
   workflow_dispatch:
 
