@@ -18,6 +18,22 @@ core path (services found, dependencies wired, stack started, checks green),
 and its four-week retention shows whether Flisk is still useful after the first
 try.
 
+## Targets
+
+Set on 2026-12-27. Only projects outside the Flisk organisation count.
+
+| By | Target |
+| --- | --- |
+| 15 January 2027 | 4 of 5 people new to Flisk reach a healthy stack without help |
+| 31 January 2027 | 3 projects active in the same week |
+| 31 March 2027 | 10 projects active in the same week |
+
+If 20 people are asked and none runs Flisk on a project of their own, we find
+out why before we build more.
+
+npm downloads, stars, merged pull requests and the number of repositories are
+not targets. They show interest or work done, not use.
+
 ## Who it is for
 
 A developer or small team running several services (and often agents) on their
@@ -42,9 +58,18 @@ evidence. It does not choose the direction; this file does.
 
 ## How we measure it
 
-Opt-in, privacy-preserving telemetry only. Measured usage is reported apart
-from self-reported adopters. Until telemetry ships, the metric is reported as
-"not yet measured", never estimated.
+Two numbers, never added together and never estimated:
+
+- **Confirmed by hand.** Projects whose own people told us that they ran
+  `flisk up` that week and it was healthy. The targets above use this number
+  while there are few users. A project is named in public only if its people
+  agree.
+- **Opt-in telemetry.** Flisk CLI 1.4.99 and later sends one weekly count of
+  healthy stacks, only after the user says yes. It has no ID, so it cannot say
+  which stacks are the same project or show four-week retention. It misses
+  everyone who does not opt in, so it is a lower bound.
+
+Until one of them has a result, the metric is reported as "not yet measured".
 
 ## What we deliberately do not build
 
