@@ -264,6 +264,6 @@ Each action runs checks and uploads SARIF to GitHub Code scanning. Unofficial co
 
 <div align="center">
 
-[Website](https://flisk.sh/?utm_source=github&utm_medium=org-profile&utm_campaign=footer-website) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Quickstart](https://flisk.sh/docs/quickstart/?utm_source=github&utm_medium=org-profile&utm_campaign=footer-quickstart) · [Star flisk](https://github.com/flisk-sh/flisk-cli)
+[Everything from Flisk](https://flisk.si/) · [Website](https://flisk.sh/?utm_source=github&utm_medium=org-profile&utm_campaign=footer-website) · [Discord](https://discord.gg/qMu5Xn8Kaq) · [Quickstart](https://flisk.sh/docs/quickstart/?utm_source=github&utm_medium=org-profile&utm_campaign=footer-quickstart) · [Star flisk](https://github.com/flisk-sh/flisk-cli)
 
 </div>
