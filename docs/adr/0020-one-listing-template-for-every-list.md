@@ -1,12 +1,12 @@
-# ADR-0020: One listing template gives every awesome list the look of Ranker
+# ADR-0020: One listing template gives the awesome lists the look of Ranker
 
-- Status: Proposed. The owner asked for the template and the look; no list changes before they agree to this plan
+- Status: Proposed. The owner asked for the template and the look, and named agents, apps, skills and devtools. If mcps joins is still open
 - Date: 2026-12-29
 - Follows: [portal-template ADR 0001](https://github.com/flisk-sh/portal-template/blob/main/docs/adr/0001-one-template-one-kit.md) and [ADR 0008](https://github.com/flisk-sh/portal-template/blob/main/docs/adr/0008-gel-brings-the-kit-to-every-portal.md)
 
 ## Context
 
-Every awesome list with a website has its own page code and its own look. [Ranker](https://ranker.flisk.si) has the one the owner likes: black, thin lines, a blue glow, numbered rows with green numbers. The owner asked for a template repository named `listing-template` that holds this design, and for all the lists to use it.
+Every awesome list with a website has its own page code and its own look. [Ranker](https://ranker.flisk.si) has the one the owner likes: black, thin lines, a blue glow, numbered rows with green numbers. The owner asked for a template repository named `listing-template` that holds this design, and for the lists to use it.
 
 | List | Site | Made with today |
 | --- | --- | --- |
@@ -15,7 +15,6 @@ Every awesome list with a website has its own page code and its own look. [Ranke
 | awesome-claude-skills | skills.flisk.si | Its own TypeScript, the look of apps |
 | awesome-mcp-servers | mcps.flisk.si | Its own code, a 3D opening, a cabinet, a card for each server |
 | roadmap (to be awesome-devtools) | roadmap.flisk.si | Jekyll, several views |
-| awesome-browser-games | games.flisk.si | Its own page, with pictures |
 
 A GitHub template is copied once. A later change of the design does not reach the copies.
 
@@ -28,7 +27,8 @@ A GitHub template is copied once. A later change of the design does not reach th
 5. **The entries come first.** The list starts right after the search box, because that is what Ranker found to work ([its ADR 0005](https://github.com/flisk-sh/awesome-github-repos/blob/main/docs/adr/0005-the-home-page-starts-with-products.md)).
 6. **Numbers come from Ranker's `catalog.json`,** read when the site is built. A visit costs no Worker request and no database read.
 7. **Addresses, files for programs and contributing stay the same.** Links, `/<kind>.json`, `llms.txt` and the pull requests of contributors go on working.
-8. **Ranker stays a Worker with its database.** At the end it takes its colours and rows from the same `kit/`, so that the source of the look does not drift from it.
+8. **Games keeps its own design.** The owner decided this on 2026-12-29. People go to games.flisk.si to play, not to compare projects.
+9. **Ranker stays a Worker with its database.** At the end it takes its colours and rows from the same `kit/`, so that the source of the look does not drift from it.
 
 ```text
                  Ranker (ranker.flisk.si)
@@ -50,7 +50,7 @@ A GitHub template is copied once. A later change of the design does not reach th
    |   kit/  (copy, never edited)              |
    |   kind.mjs + entries + own pages          |
    +-------------------------------------------+
-     agents   apps   skills   mcps   devtools   games
+     agents   apps   skills   devtools   (mcps: open)
 ```
 
 ## Steps
@@ -62,10 +62,9 @@ A GitHub template is copied once. A later change of the design does not reach th
 | 3 | agents and apps. They share their code, so they go first | Not started |
 | 4 | GEL brings `kit/` to the lists | Not started |
 | 5 | skills, with a page for each skill as now | Not started |
-| 6 | mcps. The cabinet, the cards and the lines to copy stay. The 3D opening goes | Not started |
-| 7 | devtools. The views stay, in the new frame | Not started |
-| 8 | games. The pictures stay | Not started |
-| 9 | Ranker takes its look from `kit/` | Not started |
+| 6 | devtools. The views stay, in the new frame | Not started |
+| 7 | mcps, if the owner wants it. The cabinet, the cards and the lines to copy stay. The 3D opening goes | Waits for the owner |
+| 8 | Ranker takes its look from `kit/` | Not started |
 
 Each step is its own pull request, with pictures before and after at 390 and 1280 pixels.
 
@@ -84,6 +83,6 @@ Each step is its own pull request, with pictures before and after at 390 and 128
 ## Consequences
 
 - Good: the design is changed once. A new list is a name, its groups and its entries.
-- The lists become dark only, as Ranker is. Today the sites of apps, agents, skills and mcps follow the light or dark setting of the visitor.
+- The lists become dark only, as Ranker is. Today the sites of apps, agents and skills follow the light or dark setting of the visitor.
 - A mistake in `kit/` reaches every list. So a change is looked at in the template and in one real list first.
 - awesome-model-training, awesome-flisk-framework and awesome-rea-flisk-cases have no website. They can start one from the template later.
