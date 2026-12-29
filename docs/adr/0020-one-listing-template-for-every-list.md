@@ -1,6 +1,6 @@
 # ADR-0020: One listing template gives the awesome lists the look of Ranker
 
-- Status: Proposed. The owner asked for the template and the look, and named agents, apps, skills and devtools. If mcps joins is still open
+- Status: Accepted. The owner approved the look on 2026-12-29 for agents, apps, skills, devtools and the websites list. If mcps joins is still open
 - Date: 2026-12-29
 - Follows: [portal-template ADR 0001](https://github.com/flisk-sh/portal-template/blob/main/docs/adr/0001-one-template-one-kit.md) and [ADR 0008](https://github.com/flisk-sh/portal-template/blob/main/docs/adr/0008-gel-brings-the-kit-to-every-portal.md)
 
@@ -57,9 +57,9 @@ A GitHub template is copied once. A later change of the design does not reach th
 
 | # | Step | Status |
 | --- | --- | --- |
-| 1 | The owner makes the repository and marks it as a template | Waits for the owner |
-| 2 | Fill `listing-template`: kit, sample list, tests, README | Not started |
-| 3 | agents and apps. They share their code, so they go first | Not started |
+| 1 | The owner makes the repository and marks it as a template | Done |
+| 2 | Fill `listing-template`: kit, sample list, tests, README | [listing-template 1](https://github.com/flisk-sh/listing-template/pull/1) |
+| 3 | agents and apps. They share their code, so they go first | [apps 7](https://github.com/flisk-sh/awesome-claude-apps/pull/7), [agents 6](https://github.com/flisk-sh/awesome-claude-agents/pull/6) |
 | 4 | GEL brings `kit/` to the lists | Not started |
 | 5 | skills, with a page for each skill as now | Not started |
 | 6 | devtools. The views stay, in the new frame | Not started |
@@ -83,6 +83,6 @@ Each step is its own pull request, with pictures before and after at 390 and 128
 ## Consequences
 
 - Good: the design is changed once. A new list is a name, its groups and its entries.
-- The lists become dark only, as Ranker is. Today the sites of apps, agents and skills follow the light or dark setting of the visitor.
+- The lists open dark, as Ranker does, and a button switches to light. Before, the sites of apps, agents and skills followed the setting of the visitor.
 - A mistake in `kit/` reaches every list. So a change is looked at in the template and in one real list first.
 - awesome-model-training, awesome-flisk-framework and awesome-rea-flisk-cases have no website. They can start one from the template later.
