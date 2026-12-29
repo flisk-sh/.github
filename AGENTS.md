@@ -2,6 +2,7 @@
 
 This repository holds the organisation profile, the shared workflows and actions, and the decisions and principles that hold for every Flisk repository. A change here reaches all of them.
 
+- Words: `docs/GLOSSARY.md`. A word there holds in every repository.
 - Principles: `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md`. Changing what the threat model protects or accepts needs an ADR.
 - Decisions: `docs/adr/`. A decision about one repository goes in that repository.
 - Tests: `node --test scripts/*.test.mjs`. Commits are signed off (`git commit -s`).
