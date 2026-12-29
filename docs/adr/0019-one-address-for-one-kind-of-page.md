@@ -1,6 +1,6 @@
 # ADR-0019: One address for one kind of page, and the word is "Sign in"
 
-- Status: Proposed. The owner has not agreed to the words and addresses yet, and no site changes before that
+- Status: Accepted by Kate on 2026-12-29, who asked to fix them all
 - Date: 2026-12-29
 - Adds to [ADR-0018](0018-one-word-for-one-thing.md)
 
@@ -27,5 +27,6 @@ People also read two words for one act. Buttons on the sites say "Sign in" and "
 
 ## Consequences
 
-- Links and docs that name an old address go on working, and are fixed over time.
+- The sites changed on 2026-12-29, each in its own pull request. Links and docs that name an old address go on working, and are fixed over time.
+- Code keeps a sign-in page of its own, as Voto does, so both have it at `/sign-in`.
 - The counts are from one day. They get old, and are counted again when someone needs them.
