@@ -32,3 +32,88 @@ _Except_: browser profile, GitHub profile
 
 **Owner**:
 The user or team that a thing belongs to, such as a site or a project. It is not a role in a team: that is an admin.
+
+## Signing in
+
+**Sign in**:
+To prove who you are at Flisk Login, so that a site knows you. There is no separate sign-up: the first sign-in makes the user. "Login" alone is not banned, because it is GitHub's name for a username and part of the name Flisk Login.
+_Avoid_: log in, logging in, log on
+_Except_: GitHub login
+
+**Sign out**:
+To end the session of a site in this browser.
+_Avoid_: log out, logging out, log off
+
+**API key**:
+A secret that a person makes on a Flisk site, so that a program can use the site for them.
+_Avoid_: API token
+_Except_: Cloudflare API token
+
+## Page addresses
+
+One kind of page has one address on every Flisk site. This is the plan. Nothing is renamed yet, and an old address that people may have saved goes on working by a redirect. Why these: [ADR-0019](adr/0019-one-address-for-one-kind-of-page.md).
+
+| Kind of page | Address to use | In use today | To change |
+| --- | --- | --- | --- |
+| Send a person to sign in | `/auth/start` | `/auth/start` on 14 sites, `/auth/login` on Analytics and Learn, `/login` on Ranker, `/signin` on Account and Code, `/auth/github` on Inference, `/sign-in` on Voto as a page before `/auth/start` | Analytics, Learn, Ranker, Account, Code, Inference |
+| Sign out | `/auth/signout` | `/auth/signout` on Chat, Fleet, Host and Traces, `/auth/logout` in the portal kit (Platform, Business, Ads, Ship) and on Learn and Inference, `/auth/out` on Games, Founder, Grow and Jobs, `/logout` on Analytics and Ranker, `/signout` on Account, `/sign-out` on Voto | Everything but the first four. The portal kit is one change |
+| Make and remove API keys | `/keys`, or `/console/keys` on a site with a console | `/keys` on Platform, `/console/keys` on Search, `/console?section=keys` on Fleet and Host, `/?section=keys` on Inference, `/tokens` on Analytics (its menu already says "API keys"), `/developers` on Ads | Analytics, Fleet, Host, Inference, Ads |
+| How to use the site from a program | `/developers` | `/developers` on Ads, Fleet and flisk.si, `/connect` on Platform, `/docs` with the label "API" on Host | Platform, Host |
+| Guides for people | `/docs` | `/docs` on Fleet, Account and helpdock | None |
+| Requests from programs | `/api/...`, never a page | `/api/...` on most sites, `/v1/...` on Fleet | None |
+| The API description | `/openapi.json` | Named in 29 repositories | None |
+| Add a thing of your own | `/new` | `/new` on Analytics, Business, Ads, Ship and Platform. On Trends `/new` means "What is new" | Trends, to `/latest` |
+| Offer a thing for a public list | `/submit` | `/submit` on Voto and Ranker | None |
+| First steps for a new person | `/start` | `/start` on Platform. No site has a page `/onboarding`, `/get-started`, `/welcome` or `/quickstart` | None. `login.flisk.si/start` is for programs and stays |
+
+## Order of the renames
+
+1. The words people see: "Log out" becomes "Sign out" in the shared top bar (flisk-sh/flisk.si, `assets/bar.js`), in every language. Sites already say "Sign in" and "Sign out" on their buttons.
+2. Sign-out addresses: first the portal kit, then the sites one by one. The shared top bar holds a copy of each site's address, so it changes in the same step.
+3. Sign-in addresses: `src/sites.js` in flisk-sh/login lists them and checks them daily, so it changes in the same step.
+4. The pages for keys, programs and "What is new", each with a redirect from the old address.
+5. Words in code and documents are fixed when a file is changed anyway, not all at once.
+
+## How often each word is used
+
+Counted on 2026-12-29 with a text search over the default branches of 120 public repositories, about 21,000 files. Private, archived and forked repositories are not counted, nor are ADRs, glossaries, changelogs, lock files, images and generated folders. Capitals do not matter and plurals count. A word inside a longer name, such as `user_id` or `signIn`, is not counted, except where the word itself is written with `-` or `_`.
+
+A count is a map of where to look, not a number of mistakes: it mixes all meanings of a word. "Use instead" says "Keep" where the word is right or means something else.
+
+| Word | Uses | Files | Repositories | Most in | Use instead | What else it counts |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| team | 3,209 | 696 | 67 | flisk-cli, website, awesome-claude-skills | Team | Often this meaning, but also marketing texts and plugin catalogs |
+| org | 4,861 | 1,627 | 103 | flisk-erp-system, gel, flisk-cli | Team | Mostly web addresses (`registry.npmjs.org`) and GitHub organizations |
+| organization | 578 | 250 | 50 | flisk-cli, github-organization-starter, secrets | Team | Mostly GitHub organizations |
+| company | 541 | 222 | 38 | flisk-cli, learn, chat | Team | Mostly real companies |
+| tenant | 91 | 37 | 12 | sdd, compose-index, flisk-thor-storefront | Team | |
+| workspace | 1,260 | 501 | 58 | flisk-cli, flisk-erp-system, gel | Team | Mostly npm and bun workspaces |
+| group | 8,228 | 2,005 | 120 | awesome-claude-skills, flisk-cli, gel | Team | Mostly categories in catalogs and groups in workflows |
+| member | 327 | 153 | 37 | flisk-cli, gel, analytics | Member | Also GitHub organization members |
+| teammate | 50 | 36 | 11 | sdd, flisk-cli, awesome-claude-skills | Member | |
+| collaborator | 88 | 48 | 13 | flisk-cli, connectors, secrets | Member | Mostly GitHub collaborators |
+| seat | 494 | 53 | 10 | badges, flisk-cli, .github | Member | Mostly the founding seats of the badge |
+| admin | 1,037 | 326 | 48 | flisk-cli, compose-index, flisk-thor-storefront | Admin | Also admin pages of other software |
+| manager | 886 | 227 | 39 | roadmap, awesome-claude-skills, flisk-cli | Admin | Mostly package managers |
+| owner | 5,554 | 1,604 | 120 | flisk-cli, gel, ship | Owner | Mostly the owner of a GitHub repository |
+| user | 11,150 | 3,385 | 118 | flisk-cli, chat, demos | User | Also the `user` role in AI chats and the user of a Flisk CLI stack |
+| customer | 664 | 230 | 36 | learn, flisk-erp-system, grow | User | Mostly customers of the businesses we write about, and the ERP example |
+| profile | 1,564 | 469 | 53 | flisk-cli, browser, chat | User | Mostly Docker Compose and browser profiles |
+| account | 5,841 | 1,531 | 83 | voto, chat, code | Keep | Also GitHub and cloud accounts |
+| sign in | 4,090 | 1,226 | 70 | chat, voto, learn | Sign in | Includes `sign-in` |
+| signin | 842 | 258 | 35 | voto, login, founder | Sign in | Mostly code and addresses |
+| log in | 188 | 110 | 26 | chat, gel, flisk-cli | Sign in | |
+| login | 10,158 | 1,585 | 81 | chat, connectors, ship | Keep | Mostly a GitHub username in code (`user.login`), and the site Flisk Login |
+| sign up, signup | 337 | 166 | 37 | founder, chat, flisk-cli | Sign in | Also signing up with other services |
+| sign out, signout | 735 | 350 | 38 | chat, voto, flisk.si | Sign out | |
+| log out, logout | 166 | 100 | 31 | flisk-cli, flisk.si, gel | Sign out | Includes the shared top bar |
+| API key | 1,134 | 423 | 50 | chat, gel, flisk-cli | API key | Includes keys of other services, such as AI providers |
+| API token | 177 | 67 | 17 | flisk-cli, flisk-import, gel | API key | Mostly tokens of other services |
+| access token | 377 | 186 | 38 | connectors, flisk-cli, chat | Keep | Mostly OAuth and GitHub tokens |
+| token | 11,625 | 2,075 | 102 | flisk-cli, connectors, code | Keep | Also AI tokens, CI tokens and service tokens |
+| onboarding | 416 | 249 | 19 | flisk-cli, flisk-erp-system, website | Keep | |
+| get started | 111 | 68 | 23 | website, flisk-cli, gel | Keep | |
+| quickstart | 846 | 374 | 35 | flisk-cli, website, readme-score | Keep | |
+| submit | 1,240 | 387 | 81 | voto, awesome-github-repos, chat | Keep | Also form buttons |
+| console | 1,706 | 547 | 68 | flisk-cli, fleet, search | Keep | Also the console of the browser and of tests |
+| dashboard | 1,306 | 512 | 97 | flisk-erp-system, flisk-saas-starter, flisk-cli | Keep | Mostly other products and examples |
