@@ -2,7 +2,7 @@
 
 The words that mean the same thing in every Flisk repository: in the interface, code, documents and databases. One thing has one word. A shared word wins over a repository's own `GLOSSARY.md`, which only adds the words of that product.
 
-A word under _Avoid_ is not used for this meaning. A phrase under _Except_ means something else and stays allowed. A note in brackets explains a word. Why these words: [ADR-0018](adr/0018-one-word-for-one-thing.md).
+A word under _Avoid_ is not used for this meaning. A phrase under _Except_ means something else and stays allowed. A phrase under _Fix_ is one that GEL changes by itself on pages and in messages; everything else GEL only reports. A note in brackets explains a word. Why these words: [ADR-0018](adr/0018-one-word-for-one-thing.md).
 
 ## People and teams
 
@@ -38,11 +38,13 @@ The user or team that a thing belongs to, such as a site or a project. It is not
 **Sign in**:
 To prove who you are at Flisk Login, so that a site knows you. There is no separate sign-up: the first sign-in makes the user. "Login" alone is not banned, because it is GitHub's name for a username and part of the name Flisk Login.
 _Avoid_: log in, logging in, log on
+_Fix_: log in
 _Except_: GitHub login
 
 **Sign out**:
 To end the session of a site in this browser.
 _Avoid_: log out, logging out, log off
+_Fix_: log out
 
 **API key**:
 A secret that a person makes on a Flisk site, so that a program can use the site for them.
