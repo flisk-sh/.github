@@ -53,28 +53,26 @@ _Except_: Cloudflare API token
 
 ## Page addresses
 
-One kind of page has one address on every Flisk site. This is a proposed plan. Nothing is renamed before the owner agrees, and an old address that people may have saved goes on working by a redirect. Why these: [ADR-0019](adr/0019-one-address-for-one-kind-of-page.md).
+One kind of page has one address on every Flisk site, and a new site uses these from the start. An old address goes on working: a page redirects, and a sign-out accepts both. Why these: [ADR-0019](adr/0019-one-address-for-one-kind-of-page.md).
 
-| Kind of page | Address to use | In use today | To change |
+| Kind of page | Address to use | Old addresses | Note |
 | --- | --- | --- | --- |
-| Send a person to sign in | `/auth/start` | `/auth/start` on 14 sites, `/auth/login` on Analytics and Learn, `/login` on Ranker, `/signin` on Account and Code, `/auth/github` on Inference, `/sign-in` on Voto as a page before `/auth/start` | Analytics, Learn, Ranker, Account, Code, Inference |
-| Sign out | `/auth/signout` | `/auth/signout` on Chat, Fleet, Host and Traces, `/auth/logout` in the portal kit (Platform, Business, Ads, Ship) and on Learn and Inference, `/auth/out` on Games, Founder, Grow and Jobs, `/logout` on Analytics and Ranker, `/signout` on Account, `/sign-out` on Voto | Everything but the first four. The portal kit is one change |
-| Make and remove API keys | `/keys`, or `/console/keys` on a site with a console | `/keys` on Platform, `/console/keys` on Search, `/console?section=keys` on Fleet and Host, `/?section=keys` on Inference, `/tokens` on Analytics (its menu already says "API keys"), `/developers` on Ads | Analytics, Fleet, Host, Inference, Ads |
-| How to use the site from a program | `/developers` | `/developers` on Ads, Fleet and flisk.si, `/connect` on Platform, `/docs` with the label "API" on Host | Platform, Host |
-| Guides for people | `/docs` | `/docs` on Fleet, Account and helpdock | None |
-| Requests from programs | `/api/...`, never a page | `/api/...` on most sites, `/v1/...` on Fleet | None |
-| The API description | `/openapi.json` | Named in 29 repositories | None |
-| Add a thing of your own | `/new` | `/new` on Analytics, Business, Ads, Ship and Platform. On Trends `/new` means "What is new" | Trends, to `/latest` |
-| Offer a thing for a public list | `/submit` | `/submit` on Voto and Ranker | None |
-| First steps for a new person | `/start` | `/start` on Platform. No site has a page `/onboarding`, `/get-started`, `/welcome` or `/quickstart` | None. `login.flisk.si/start` is for programs and stays |
+| Send a person to sign in | `/auth/start` | `/auth/login`, `/login`, `/signin` (on Code it is `/sign-in`), `/auth/github` (also a callback) | |
+| A sign-in page of the site's own, before `/auth/start` | `/sign-in` | | Voto and Code have one. Code had it at `/signin` |
+| Sign out | `/auth/signout` | `/auth/logout`, `/auth/out`, `/logout`, `/signout`, `/sign-out` | |
+| Make and remove API keys | `/keys` | `/tokens` (only where it lists API keys) | On Fleet, Host, Inference and Ads `/keys` opens a part of a bigger page |
+| How to use the site from a program | `/developers` | `/connect` (only where it explains the API), `/docs` (only with the label API) | |
+| Guides for people | `/docs` | | |
+| Requests from programs | `/api/...` | | Never a page. Fleet has `/v1/...` |
+| The API description | `/openapi.json` | | |
+| Add a thing of your own | `/new` | | |
+| What was added lately | `/latest` | `/new` (only for "What is new") | |
+| Offer a thing for a public list | `/submit` | | |
+| First steps for a new person | `/start` | | Not `/onboarding`, `/get-started`, `/welcome` or `/quickstart`. `login.flisk.si/start` is for programs and stays |
 
-## Order of the renames
+Two shared lists name these addresses, and change in the same step as a site: `assets/bar.js` in flisk-sh/flisk.si (the shared top bar) and `src/sites.js` in flisk-sh/login, which is checked every day.
 
-1. The words people see: "Log out" becomes "Sign out" in the shared top bar (flisk-sh/flisk.si, `assets/bar.js`), in every language. Sites already say "Sign in" and "Sign out" on their buttons.
-2. Sign-out addresses: first the portal kit, then the sites one by one. The shared top bar holds a copy of each site's address, so it changes in the same step.
-3. Sign-in addresses: `src/sites.js` in flisk-sh/login lists them and checks them daily, so it changes in the same step.
-4. The pages for keys, programs and "What is new", each with a redirect from the old address.
-5. Words in code and documents are fixed when a file is changed anyway, not all at once.
+Words in code and documents are fixed when a file is changed anyway, not all at once.
 
 ## How often each word is used
 
