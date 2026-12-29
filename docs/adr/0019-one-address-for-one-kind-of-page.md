@@ -1,6 +1,6 @@
 # ADR-0019: One address for one kind of page, and the word is "Sign in"
 
-- Status: Proposed. It is accepted when the owner merges it; no site changes before that
+- Status: Proposed. The owner has not agreed to the words and addresses yet, and no site changes before that
 - Date: 2026-12-29
 - Adds to [ADR-0018](0018-one-word-for-one-thing.md)
 

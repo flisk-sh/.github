@@ -51,7 +51,7 @@ _Except_: Cloudflare API token
 
 ## Page addresses
 
-One kind of page has one address on every Flisk site. This is the plan. Nothing is renamed yet, and an old address that people may have saved goes on working by a redirect. Why these: [ADR-0019](adr/0019-one-address-for-one-kind-of-page.md).
+One kind of page has one address on every Flisk site. This is a proposed plan. Nothing is renamed before the owner agrees, and an old address that people may have saved goes on working by a redirect. Why these: [ADR-0019](adr/0019-one-address-for-one-kind-of-page.md).
 
 | Kind of page | Address to use | In use today | To change |
 | --- | --- | --- | --- |
