@@ -51,6 +51,34 @@ A secret that a person makes on a Flisk site, so that a program can use the site
 _Avoid_: API token
 _Except_: Cloudflare API token
 
+## Usage
+
+One thing is shown the same way on every site: the same name, the same address and the same words. Why: [ADR-0022](adr/0022-usage-reads-the-same-everywhere.md).
+
+**Usage**:
+What a person used of a Flisk service in a period. The page and its menu item are called "Usage", and the period is written out, such as "Last 30 days".
+_Avoid_: consumption, usage statistics
+(A menu item "Use" is not the name of this page. The verb "use" stays.)
+
+**Requests**:
+How many times a service was asked for something. A row of numbers says "Requests", not "Calls".
+(In code, a meter or a field named `calls` stays.)
+
+**Input tokens** and **Output tokens**:
+The tokens a person sent to a model, and the tokens in its answers. "Tokens" alone is both together.
+_Avoid_: prompt tokens, completion tokens
+_Except_: `prompt_tokens`, `completion_tokens` (fields of the OpenAI API)
+
+**Cost**:
+What the usage cost, in US dollars at list price. It says whose money: Flisk pays, or your own account. An estimate starts with "About".
+
+**Left today**:
+What remains of a daily limit. It is not usage, so it is never the name of a Usage page.
+_Avoid_: usage today, quota
+
+**Activity**:
+A list of single events, newest first, such as every computer that started and stopped. It is not usage.
+
 ## Page addresses
 
 One kind of page has one address on every Flisk site, and a new site uses these from the start. An old address goes on working: a page redirects, and a sign-out accepts both. Why these: [ADR-0019](adr/0019-one-address-for-one-kind-of-page.md).
@@ -68,6 +96,7 @@ One kind of page has one address on every Flisk site, and a new site uses these 
 | Add a thing of your own | `/new` | | |
 | What was added lately | `/latest` | `/new` (only for "What is new") | |
 | Offer a thing for a public list | `/submit` | | |
+| See what you used | `/usage` | `/console/use`, `/console?section=usage`, `/?section=usage` | On Inference and Fleet `/usage` opens a part of a bigger page |
 | First steps for a new person | `/start` | | Not `/onboarding`, `/get-started`, `/welcome` or `/quickstart`. `login.flisk.si/start` is for programs and stays |
 
 Two shared lists name these addresses, and change in the same step as a site: `assets/bar.js` in flisk-sh/flisk.si (the shared top bar) and `src/sites.js` in flisk-sh/login, which is checked every day.
