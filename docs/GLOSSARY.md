@@ -96,7 +96,7 @@ One kind of page has one address on every Flisk site, and a new site uses these 
 | Add a thing of your own | `/new` | | |
 | What was added lately | `/latest` | `/new` (only for "What is new") | |
 | Offer a thing for a public list | `/submit` | | |
-| See what you used | `/usage` | `/console/use`, `/console?section=usage`, `/?section=usage` | On Inference and Fleet `/usage` opens a part of a bigger page |
+| See what you used | `/usage` | `/console/use`, `/console?section=usage`, `/?section=usage` | On Inference `/usage` opens a part of a bigger page. Fleet has no such page and leads to Platform's |
 | First steps for a new person | `/start` | | Not `/onboarding`, `/get-started`, `/welcome` or `/quickstart`. `login.flisk.si/start` is for programs and stays |
 
 Two shared lists name these addresses, and change in the same step as a site: `assets/bar.js` in flisk-sh/flisk.si (the shared top bar) and `src/sites.js` in flisk-sh/login, which is checked every day.
