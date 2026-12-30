@@ -1,0 +1,33 @@
+# Writes the version and checksum of the latest release into an install script, right before the website is deployed, so
+# no pull request is needed for it. A zip that mac-release.yml did not sign is refused.
+# How a Mac app releases itself: docs/adr/0023-a-mac-app-releases-itself.md
+name: Point an installer at the latest Mac release
+description: Fill in the lines version= and sha256= of an install script from the latest release.
+
+inputs:
+  file:
+    description: The install script. It has one line version=X.Y.Z and one line sha256=<64 hex digits>.
+    required: true
+  asset:
+    description: The zip's file name in the release
+    required: true
+  token:
+    description: Reads the release
+    default: ${{ github.token }}
+
+outputs:
+  version:
+    description: The version the installer installs now
+    value: ${{ steps.fill.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - id: fill
+      name: Fill in the version and checksum
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        INSTALLER: ${{ inputs.file }}
+        ASSET: ${{ inputs.asset }}
+      run: node "$GITHUB_ACTION_PATH/../../scripts/mac-release.mjs" installer "$INSTALLER"

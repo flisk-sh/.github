@@ -1,0 +1,31 @@
+# Which version of a Mac app to build, or none when the app is the same as in the last release.
+# How a Mac app releases itself: docs/adr/0023-a-mac-app-releases-itself.md
+name: Plan a Mac release
+description: Say which version of the app to build, and write it into the version file on the runner.
+
+inputs:
+  paths:
+    description: The files and folders the app is built from, with spaces between them. Only a change to these is a release.
+    required: true
+  version-file:
+    description: A package.json, or a file with only the version in it. Raise it by hand to choose a bigger version.
+    default: package.json
+
+outputs:
+  version:
+    description: X.Y.Z, or empty when there is nothing to release
+    value: ${{ steps.plan.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - id: plan
+      name: Plan the release
+      shell: bash
+      env:
+        APP_PATHS: ${{ inputs.paths }}
+        VERSION_FILE: ${{ inputs.version-file }}
+      run: |
+        # The checkout needs every tag and the commits since the last one.
+        [ "$(git rev-parse --is-shallow-repository)" = false ] || { echo "::error::check out with fetch-depth: 0"; exit 1; }
+        node "$GITHUB_ACTION_PATH/../../scripts/mac-release.mjs" plan "$VERSION_FILE"

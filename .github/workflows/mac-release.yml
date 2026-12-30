@@ -1,0 +1,80 @@
+# Publishes a Mac app that the calling workflow built and tested, with no click by a person
+# (docs/adr/0023-a-mac-app-releases-itself.md). Call it on the default branch, after the job that builds the zip:
+#
+#   release:
+#     needs: [test, mac]
+#     if: github.ref == 'refs/heads/main' && needs.mac.outputs.version
+#     permissions: { contents: write, id-token: write, attestations: write }
+#     uses: flisk-sh/.github/.github/workflows/mac-release.yml@main
+#     with: { name: Flisk Code, version: "${{ needs.mac.outputs.version }}", asset: Flisk-Code-macOS.zip }
+#
+# The build job takes its version from actions/mac-release-plan and uploads the zip as an artifact named after the asset.
+# Callers use @main (the org's own workflows are trusted by GEL's pinned-actions), so no pin ever needs moving.
+name: Release a Mac app (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: The app's name, for the title of the release
+        type: string
+        required: true
+      version:
+        description: The version that actions/mac-release-plan gave
+        type: string
+        required: true
+      asset:
+        description: The zip's file name, which is also the name of the artifact that holds it
+        type: string
+        required: true
+    outputs:
+      version:
+        description: The version that is public now
+        value: ${{ jobs.publish.outputs.version }}
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish the Mac app
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write # signs the zip
+      attestations: write
+    concurrency:
+      group: mac-release-${{ github.repository }}
+      cancel-in-progress: false
+    outputs:
+      version: ${{ steps.publish.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The commit of this workflow file itself, so the script always matches it.
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .flisk-release
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.asset }}
+          path: .flisk-zip
+      # Who built this zip, from which commit. An installer refuses a zip without it (actions/mac-installer).
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: .flisk-zip/${{ inputs.asset }}
+      - id: publish
+        name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NAME: ${{ inputs.name }}
+          VERSION: ${{ inputs.version }}
+          ZIP: .flisk-zip/${{ inputs.asset }}
+        run: node .flisk-release/scripts/mac-release.mjs publish
