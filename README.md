@@ -20,4 +20,6 @@ Contact: [hello@flisk.sh](mailto:hello@flisk.sh)
 
 [`template-release.yml`](.github/workflows/template-release.yml) releases a starter template (`flisk-template-*`) after a merge that changed what a person gets from it. The template calls it at `@main` from its `verify` workflow, after the jobs that test the app and start it with `flisk up`. Why: [ADR-0011](docs/adr/0011-a-template-releases-itself.md).
 
+[`mac-release.yml`](.github/workflows/mac-release.yml) publishes a Mac app after a merge that changed it, with no click by a person. [`actions/mac-release-plan`](actions/mac-release-plan/action.yml) picks the version before the build, and [`actions/mac-installer`](actions/mac-installer/action.yml) puts the new version and checksum into the install script when the website is deployed. Flisk Code uses all three. Why: [ADR-0023](docs/adr/0023-a-mac-app-releases-itself.md).
+
 [`actions/safe-deploy`](actions/safe-deploy/action.yml) deploys a Cloudflare Worker, checks the live site and rolls back by itself when the deploy broke it. Add the [Flisk deploy starter](workflow-templates/flisk-deploy.yml). How releases and rollbacks work, and why: [ADR-0001](docs/adr/0001-release-and-rollback.md).
