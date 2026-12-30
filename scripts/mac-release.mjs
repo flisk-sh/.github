@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, join, resolve, sep } from "node:path";
 import { bump, compareVersions, latestTag, parseVersion } from "./action-auto-release.mjs";
 
 // The one workflow that signs our Mac releases. An installer takes no zip that it did not sign.
@@ -36,10 +36,10 @@ export function stamp(file, version) {
 
 export function plan({ cwd = ".", versionFile = "package.json", paths }) {
   if (!paths?.length) throw new Error("name the paths that the app is built from");
-  const own = declared(join(cwd, versionFile));
+  const own = declared(resolve(cwd, versionFile));
   const last = latestTag(run("git", ["tag", "--list", "v*"], cwd).split("\n"));
   if (!last) return { release: true, version: own.join("."), reason: "no release yet" };
-  if (compareVersions(own, parseVersion(last)) > 0) return { release: true, version: own.join("."), previous: last, reason: `${versionFile} is ahead of ${last}` };
+  if (compareVersions(own, parseVersion(last)) > 0) return { release: true, version: own.join("."), previous: last, reason: `${basename(versionFile)} is ahead of ${last}` };
   const app = ["--", ...paths];
   // A change that was reverted leaves commits behind and no difference.
   if (!run("git", ["diff", "--name-only", last, "HEAD", ...app], cwd).trim()) return { release: false, reason: `the app is the same as in ${last}` };
@@ -94,18 +94,27 @@ export function installer({ file, asset, repo, gh }) {
   return { version, sha256: sum, changed: true };
 }
 
+/** A file of the checkout. The scripts write to it, so a path that leads out of the checkout is refused. */
+export function inCheckout(file, root = process.cwd()) {
+  const base = resolve(root) + sep;
+  const path = resolve(base, file);
+  if (!path.startsWith(base)) throw new Error(`${file} is not in the checkout`);
+  return path;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const [, , command, file] = process.argv;
+  const [, , command, given] = process.argv;
+  const file = inCheckout(given || "package.json");
   const env = process.env;
   const gh = (...args) => run("gh", args);
   let out;
   if (command === "plan") {
     out = plan({ versionFile: file, paths: (env.APP_PATHS ?? "").split(/\s+/).filter(Boolean) });
     // Only on the runner: the app is built with the version it is released as.
-    if (out.release && env.GITHUB_OUTPUT) stamp(file ?? "package.json", out.version);
+    if (out.release && env.GITHUB_OUTPUT) stamp(file, out.version);
   } else if (command === "publish") {
     out = publish({ version: env.VERSION, name: env.NAME, zip: env.ZIP, commit: env.GITHUB_SHA, gh });
-  } else if (command === "installer" && file) {
+  } else if (command === "installer" && given) {
     out = installer({ file, asset: env.ASSET, repo: env.GITHUB_REPOSITORY, gh });
   } else {
     console.error("usage: mac-release.mjs plan [version file] | publish | installer <install.sh>");

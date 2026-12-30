@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { SIGNER, installer, plan, publish, stamp } from "./mac-release.mjs";
+import { SIGNER, inCheckout, installer, plan, publish, stamp } from "./mac-release.mjs";
 
 const folder = (t) => {
   const dir = mkdtempSync(join(tmpdir(), "mac-release-"));
@@ -128,4 +128,9 @@ test("a zip that our workflow did not sign changes nothing", (t) => {
   const s = script(t, { verify: () => { throw new Error("no attestation"); } });
   assert.throws(s.go, /no attestation/);
   assert.equal(s.text(), s.before);
+});
+
+test("a path that leads out of the checkout is refused", () => {
+  assert.equal(inCheckout("site/install.sh", "/work/app"), "/work/app/site/install.sh");
+  for (const out of ["../other/install.sh", "/etc/profile", "../app-2/x"]) assert.throws(() => inCheckout(out, "/work/app"), /not in the checkout/);
 });
