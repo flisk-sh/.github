@@ -83,12 +83,19 @@ A list of single events, newest first, such as every computer that started and s
 
 One kind of page has one address on every Flisk site, and a new site uses these from the start. An old address goes on working: a page redirects, and a sign-out accepts both. Why these: [ADR-0019](adr/0019-one-address-for-one-kind-of-page.md).
 
+**A page is a path, not a query** ([ADR-0024](adr/0024-a-page-is-a-path.md)). Every page a person can open, a part of a bigger page too, has its own path: `/usage`, never `/?section=usage` or `/console?section=usage`.
+
+- The path is the page's name from this glossary, in lower case, with `-` between words.
+- Never `?section=`, `?tab=`, `?page=` or `?view=`. What comes after `?` only narrows what the path already shows: a search (`?q=`), a filter (`?only=errors`), a language, a campaign.
+- An old address redirects to the new one and keeps the rest of its query.
+- A link to another Flisk site uses its path.
+
 | Kind of page | Address to use | Old addresses | Note |
 | --- | --- | --- | --- |
 | Send a person to sign in | `/auth/start` | `/auth/login`, `/login`, `/signin` (on Code it is `/sign-in`), `/auth/github` (also a callback) | |
 | A sign-in page of the site's own, before `/auth/start` | `/sign-in` | | Voto and Code have one. Code had it at `/signin` |
 | Sign out | `/auth/signout` | `/auth/logout`, `/auth/out`, `/logout`, `/signout`, `/sign-out` | |
-| Make and remove API keys | `/keys` | `/tokens` (only where it lists API keys) | On Fleet, Host, Inference and Ads `/keys` opens a part of a bigger page |
+| Make and remove API keys | `/keys` | `/tokens` (only where it lists API keys), `/?section=keys`, `/console?section=keys`, `/console/keys` | On Ads `/keys` opens a part of a bigger page |
 | How to use the site from a program | `/developers` | `/connect` (only where it explains the API), `/docs` (only with the label API) | |
 | Guides for people | `/docs` | | |
 | Requests from programs | `/api/...` | | Never a page. Fleet has `/v1/...` |
@@ -96,7 +103,11 @@ One kind of page has one address on every Flisk site, and a new site uses these 
 | Add a thing of your own | `/new` | | |
 | What was added lately | `/latest` | `/new` (only for "What is new") | |
 | Offer a thing for a public list | `/submit` | | |
-| See what you used | `/usage` | `/console/use`, `/console?section=usage`, `/?section=usage` | On Inference `/usage` opens a part of a bigger page. Fleet has no such page and leads to Platform's |
+| See what you used | `/usage` | `/console/use`, `/console?section=usage`, `/?section=usage` | Fleet has no such page and leads to Platform's |
+| The first page after you sign in | `/overview` | `/?section=overview`, `/console?section=overview` |  |
+| What happened, one row for each event | `/activity` | `/console?section=activity` |  |
+| Connect accounts of other services | `/providers` | `/console?section=providers` |  |
+| A part of your settings | `/settings/...` | `/settings?section=...` |  |
 | First steps for a new person | `/start` | | Not `/onboarding`, `/get-started`, `/welcome` or `/quickstart`. `login.flisk.si/start` is for programs and stays |
 
 Two shared lists name these addresses, and change in the same step as a site: `assets/bar.js` in flisk-sh/flisk.si (the shared top bar) and `src/sites.js` in flisk-sh/login, which is checked every day.
