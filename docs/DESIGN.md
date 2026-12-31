@@ -19,6 +19,7 @@ How a Flisk page looks and behaves. Read this before you change an interface. A 
 | Typeface: Flisk Sans | `https://flisk.si/assets/fonts/flisk-sans.css` | [flisk-themes ADR 0001](https://github.com/flisk-sh/flisk-themes/blob/main/docs/adr/0001-flisk-sans-is-the-one-typeface.md) |
 | Icons | [flisk-emoji](https://github.com/flisk-sh/flisk-emoji) | delivered by the `Batch org changes` job |
 | Privacy, terms, about, contact | the shared pages | [gel ADR 0023](https://github.com/flisk-sh/gel/blob/main/docs/adr/0023-every-flisk-site-uses-the-shared-privacy-terms-about-and-contact-pages.md) |
+| Side menu, with its Usage row | `https://flisk.si/assets/side.js`, or `kit/` of portal-template | [ADR 0025](adr/0025-usage-is-in-every-menu.md) |
 
 Other fonts and scripts come from our own hosts, not from a third party ([gel ADR 0022](https://github.com/flisk-sh/gel/blob/main/docs/adr/0022-fonts-and-scripts-are-served-from-our-own-hosts.md)).
 
