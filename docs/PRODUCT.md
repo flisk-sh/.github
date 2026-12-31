@@ -24,17 +24,24 @@ A change serves one of these people. If you cannot say which, do not build it.
 6. **Leave with your work.** What a person makes can be downloaded, and what the CLI generates is plain and readable.
 7. **Plain words.** Short sentences a non-native reader understands. No word in a button that the person has not seen before.
 8. **A feature that nobody can check is not done.** It has a test, a live check or a measured number.
-9. **A program can use it too.** What a person can do on a site, a program or an agent can do through an API, or a line says why not. See [A program can use it too](#a-program-can-use-it-too).
+9. **A program can use it too.** What a person can do on a site, a program or an agent can do through the product's one main way in, or a line says why not. See [A program can use it too](#a-program-can-use-it-too).
 
 ## A program can use it too
 
-A product is not done while an agent has to ask a person to click for it.
+A product is not done while an agent has to ask a person to click for it. It does not need an API, an SDK and an MCP server all at once. Each product gets **one main way in**, chosen by who uses it ([platform ADR 0031](https://github.com/flisk-sh/platform/blob/main/docs/adr/0031-one-main-way-in-for-each-service.md)).
 
-- **API.** On the product's own address, under `/v1`, described by `/openapi.json`, with `camelCase` names and keys that start with the product's name. The eight rules are in [platform ADR 0022](https://github.com/flisk-sh/platform/blob/main/docs/adr/0022-every-product-has-an-api.md).
-- **SDK.** Once the description is live, the product gets a part with its own name in `@flisk-sh/sdk` ([platform's sdk](https://github.com/flisk-sh/platform/tree/main/sdk)), and a line in the list on [platform.flisk.si/apis](https://platform.flisk.si/apis).
-- **MCP.** An agent gets the same actions at `/mcp` on the product's address, under the same limits.
-- **A new screen.** A pull request that adds something a person does adds the call for a program, or says why not.
-- **No API.** A game, a lesson or an app that runs only in the browser says so: `"api": { "none": "why" }` in `docs/gel.json`, and a reason in Platform's list.
+| Who uses it | Main way in |
+| --- | --- |
+| Code inside the user's own page | A script tag or SDK |
+| Code on the user's server | An HTTP API |
+| A person who asks their AI to do it | MCP |
+| Only a person, by hand | None, and a line says why |
+
+- **A second way** is added when a person needs it. What works today stays.
+- **An API** follows the eight rules of [platform ADR 0022](https://github.com/flisk-sh/platform/blob/main/docs/adr/0022-every-product-has-an-api.md): on the product's own address, under `/v1`, described by `/openapi.json`. An SDK for it is a part of `@flisk-sh/sdk` ([platform's sdk](https://github.com/flisk-sh/platform/tree/main/sdk)).
+- **MCP** is at `/mcp` on the product's address, under the same limits as the product.
+- **A new screen.** A pull request that adds something a person does adds it to the main way in, or says why not.
+- **No API.** A product whose way in is not an API says so: `"api": { "none": "why" }` in `docs/gel.json`, and a reason in Platform's list.
 - **Changes that are public or cost money** still wait for a person's yes, through [Connectors](https://connectors.flisk.si).
 
 GEL's check `program-access` reports a site that has neither a description nor a reason.
