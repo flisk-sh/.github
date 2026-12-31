@@ -20,12 +20,11 @@ The limits we had could not prevent it:
 
 | Service | Share a day | How it is held |
 | --- | --- | --- |
-| Inference | 1,900 | `AI_SHARE_NEURONS`, D1 |
-| Chat | 1,300 | `AI_SHARE_NEURONS`, D1 |
+| Inference | 4,100 | `AI_SHARE_NEURONS`, D1 |
+| Chat | 900 | `AI_SHARE_NEURONS`, D1 |
 | Translate | 1,200 | `AI_SHARE_NEURONS`, Durable Object |
 | Search | 500 | `AI_SHARE_NEURONS`, Durable Object |
 | Helpdock answers | about 2,700 | 15 answers a day, as before |
-| Gardener | about 1,800 | 6 model calls a day, as before |
 | Kept free | 600 | Voto, and the error of our estimates |
 
 2. **A call is counted before it runs, by an estimate, and corrected by the tokens the answer reports.** A day that has reached its share is refused, so a service can end over it by about one call.
@@ -33,6 +32,8 @@ The limits we had could not prevent it:
 4. **Inside Chat, homework from photos keeps to the first half of the share (650).** It asks free OpenRouter models first, and Workers AI only when they are busy. One long answer can cost about 240 neurons, so without this rule six of them would use up all of Chat's share. Each is counted at its longest before it runs, so many at once cannot pass the half either. The other half stays for voice, backup answers and pictures.
 5. **A person is told what happened:** that today's free part is used up and when it is back, never a 502.
 6. **A new service that uses Workers AI gets a row here first.** The rows must stay under 10,000 together.
+
+**Change of 2026-12-31** (the owner: all AI goes through Inference). Chat's speech to text and Gardener's calls run in Inference now, so their neurons moved there: 400 from Chat and Gardener's 1,800. Gardener keeps its 6 calls a day.
 
 ## Considered options
 
