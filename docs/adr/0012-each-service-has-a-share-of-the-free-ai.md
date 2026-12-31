@@ -20,8 +20,8 @@ The limits we had could not prevent it:
 
 | Service | Share a day | How it is held |
 | --- | --- | --- |
-| Inference | 4,300 | `AI_SHARE_NEURONS`, D1 |
-| Chat | 700 | `AI_SHARE_NEURONS`, D1 |
+| Inference | 4,500 | `AI_SHARE_NEURONS`, D1 |
+| Chat | 500 | `AI_SHARE_NEURONS`, D1 |
 | Translate | 1,200 | `AI_SHARE_NEURONS`, Durable Object |
 | Search | 500 | `AI_SHARE_NEURONS`, Durable Object |
 | Helpdock answers | about 2,700 | 15 answers a day, as before |
@@ -33,7 +33,7 @@ The limits we had could not prevent it:
 5. **A person is told what happened:** that today's free part is used up and when it is back, never a 502.
 6. **A new service that uses Workers AI gets a row here first.** The rows must stay under 10,000 together.
 
-**Change of 2026-12-31** (the owner: all AI goes through Inference). Chat's speech to text and Gardener's calls run in Inference now, so their neurons moved there: 600 from Chat (speech, then reading pictures) and Gardener's 1,800. Gardener keeps its 6 calls a day.
+**Change of 2026-12-31** (the owner: all AI goes through Inference). Chat's speech to text and Gardener's calls run in Inference now, so their neurons moved there: 800 from Chat (speech, reading and drawing pictures, classifiers, homework) and Gardener's 1,800. Gardener keeps its 6 calls a day.
 
 ## Considered options
 
