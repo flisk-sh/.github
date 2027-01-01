@@ -50,7 +50,7 @@ merge to main
 | Mac | install line works; a downloaded zip shows a warning | Apple, 99 USD a year, removes the warning |
 | iPhone, iPad, Apple TV | web app on iPhone and iPad; a sideloaded .ipa made with a free Apple ID stops after 7 days | the same 99 USD |
 | Android | APK with extra steps as Google's [developer verification](https://android.gadgethacks.com/news/google-android-sideloading-changes-go-global-in-2027/) spreads from January 2027 | 25 USD once, with a government ID |
-| Windows | SmartScreen warning. [SignPath Foundation](https://signpath.org) signs open source for free, if it accepts us | certificate, about 150 to 300 USD a year ([Microsoft](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)) |
+| Windows | SmartScreen warning. [SignPath Foundation](https://signpath.io) signs open source for free, if it accepts us | certificate, about 150 to 300 USD a year ([Microsoft](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)) |
 | Linux | nothing to sign | |
 
 ## Considered options
