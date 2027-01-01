@@ -26,6 +26,7 @@ jobs:
           - { repo: code, file: Flisk-Code }
           - { repo: control, file: Flisk-Control }
           - { repo: fliskos, file: FliskOS }
+          - { repo: browser, file: Flisk-Browser }
     steps:
       - name: Download, drag to Applications, open
         env:
