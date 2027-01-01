@@ -82,7 +82,7 @@ function release(t, { list = [], digest = `sha256:${sum("zip")}` } = {}) {
   const zip = join(folder(t), "App.zip");
   writeFileSync(zip, "zip");
   const { gh, asked } = fakeGh({ "release list": JSON.stringify(list), "release view": JSON.stringify({ assets: [{ name: "App.zip", digest }] }) });
-  return { asked, go: () => publish({ version: "0.8.0", name: "App", zip, commit: "abc", gh }) };
+  return { asked, diskImage: () => writeFileSync(zip.replace(/zip$/, "dmg"), "dmg"), go: () => publish({ version: "0.8.0", name: "App", zip, commit: "abc", gh }) };
 }
 
 test("a release is a draft until GitHub holds the zip that was built", (t) => {
@@ -90,6 +90,13 @@ test("a release is a draft until GitHub holds the zip that was built", (t) => {
   assert.deepEqual(r.go(), { version: "0.8.0", published: true, sha256: sum("zip") });
   assert.deepEqual(r.asked.map((a) => a.split(" ").slice(0, 3).join(" ")), ["release list --limit", "release delete v0.8.0", "release create v0.8.0", "release view v0.8.0", "release edit v0.8.0"]);
   assert.match(r.asked[2], /--draft --target abc --title App 0\.8\.0 --generate-notes/);
+});
+
+test("a disk image beside the zip is published with it", (t) => {
+  const r = release(t);
+  r.diskImage();
+  r.go();
+  assert.match(r.asked.find((a) => a.startsWith("release create")), /App\.zip \S+App\.dmg$/);
 });
 
 test("another zip on GitHub than the one that was built is never published", (t) => {
