@@ -88,7 +88,7 @@ jobs:
           mkdir image disk
           hdiutil attach "out/$APP_FILE-macOS.dmg" -nobrowse -readonly -mountpoint disk
           ditto "disk/$APP_NAME.app" "image/$APP_NAME.app"
-          hdiutil detach disk
+          hdiutil detach "$PWD/disk" || hdiutil detach "$PWD/disk" -force
           ln -s /Applications image/Applications
           printf '%s\n' "The Mac stops this app the first time, because we pay Apple no signing fee. You do this once." \
             "" \
