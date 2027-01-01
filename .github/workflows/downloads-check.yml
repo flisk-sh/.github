@@ -1,0 +1,140 @@
+# Installs what the README buttons download, on real machines, and opens it. A release that nobody can open is red here.
+# Each run leaves a picture of the opened app (artifact "seen-..."). Runs daily, and on a pull request that changes it.
+name: Downloads work
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/downloads-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: Mac ${{ matrix.file }}
+    runs-on: macos-15
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: videos, file: Flisk-Videos }
+          - { repo: chat, file: Flisk-Chat }
+          - { repo: code, file: Flisk-Code }
+          - { repo: control, file: Flisk-Control }
+          - { repo: fliskos, file: FliskOS }
+    steps:
+      - name: Download, drag to Applications, open
+        env:
+          URL: https://github.com/flisk-sh/${{ matrix.repo }}/releases/latest/download/${{ matrix.file }}-macOS.dmg
+        run: |
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location --retry 3 -o app.dmg "$URL"
+          mkdir disk && hdiutil attach app.dmg -nobrowse -mountpoint disk
+          [ -e disk/Applications ] || { echo "::error::no Applications folder to drag onto"; exit 1; }
+          app="$(basename disk/*.app)"
+          cp -R "disk/$app" /Applications/
+          codesign --verify --deep --strict "/Applications/$app"
+          exe="$(defaults read "/Applications/$app/Contents/Info" CFBundleExecutable)"
+          open "/Applications/$app"
+          sleep 25
+          screencapture -x seen.png
+          pgrep -f "/Applications/$app/Contents/MacOS/$exe" || { echo "::error::$app did not stay open"; exit 1; }
+      # The other way in that the README offers: Homebrew, which leaves no warning behind.
+      - name: Install with the Homebrew cask, open
+        env:
+          REPO: ${{ matrix.repo }}
+          FILE: ${{ matrix.file }}
+        run: |
+          cask="$(printf '%s' "$FILE" | tr '[:upper:]' '[:lower:]')"
+          rm -rf /Applications/*Flisk*.app
+          brew tap "flisk-sh/$REPO" "https://github.com/flisk-sh/$REPO"
+          brew trust "flisk-sh/$REPO" || true
+          brew install --cask "$cask"
+          app="$(ls -d /Applications/*Flisk*.app | head -1)"
+          if xattr -p com.apple.quarantine "$app" 2>/dev/null; then echo "::error::the cask left the Mac's warning on $app"; exit 1; fi
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "seen-mac-${{ matrix.repo }}", path: seen.png, if-no-files-found: ignore }
+
+  windows:
+    name: Windows ${{ matrix.file }}
+    runs-on: windows-2025
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: videos, file: Flisk-Videos }
+          - { repo: chat, file: Flisk-Chat }
+    steps:
+      - name: Download, install, open
+        shell: pwsh
+        env:
+          URL: https://github.com/flisk-sh/${{ matrix.repo }}/releases/latest/download/${{ matrix.file }}-Windows.exe
+          NAME: ${{ matrix.file }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest $env:URL -OutFile setup.exe
+          Start-Process ./setup.exe -ArgumentList '/S' -Wait
+          $name = $env:NAME -replace '-', ' '
+          $link = Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter "$name.lnk" | Select-Object -First 1
+          if (-not $link) { throw "$name is not in the Start menu" }
+          $target = (New-Object -ComObject WScript.Shell).CreateShortcut($link.FullName).TargetPath
+          $app = Start-Process $target -PassThru
+          Start-Sleep 20
+          if ($app.HasExited) { throw "$name closed by itself" }
+
+  linux:
+    name: Linux ${{ matrix.file }} on ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04]
+        file: [Flisk-Videos, Flisk-Chat]
+        include:
+          - { file: Flisk-Videos, repo: videos }
+          - { file: Flisk-Chat, repo: chat }
+    steps:
+      - name: Download, install, open (.deb and AppImage)
+        env:
+          BASE: https://github.com/flisk-sh/${{ matrix.repo }}/releases/latest/download/${{ matrix.file }}-Linux
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb imagemagick >/dev/null
+          for kind in deb AppImage; do curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location --retry 3 -o "app.$kind" "$BASE.$kind"; done
+          sudo apt-get install -y -qq ./app.deb >/dev/null
+          bin="$(dpkg -L "$(dpkg-deb -f app.deb Package)" | grep '^/usr/bin/' | head -1)"
+          chmod +x app.AppImage
+          cat > try.sh <<'SH'
+          for program in "$1" "$PWD/app.AppImage"; do
+            APPIMAGE_EXTRACT_AND_RUN=1 "$program" & pid=$!
+            sleep 20
+            import -window root "seen-$(basename "$program").png"
+            kill -0 $pid || { echo "::error::$program closed by itself"; exit 1; }
+            kill $pid; sleep 2
+          done
+          SH
+          xvfb-run -a bash try.sh "$bin"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "seen-${{ matrix.runner }}-${{ matrix.repo }}", path: "seen-*.png", if-no-files-found: ignore }
+
+  buttons:
+    name: Every README button downloads a file
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          bad=0
+          for repo in videos chat code control fliskos browser; do
+            urls="$(curl --proto '=https' --fail --silent --show-error "https://raw.githubusercontent.com/flisk-sh/$repo/HEAD/README.md" | grep 'for-the-badge' | grep -oE '\]\(https://[^)]+\)\)?' | grep -oE 'https://[^)]+' | grep -v img.shields.io || true)"
+            for url in $urls; do
+              type="$(curl --silent --location --output /dev/null --max-time 120 --write-out '%{http_code} %{content_type}' --range 0-0 "$url")"
+              case "$type" in 20?\ application/*) echo "ok   $repo $url" ;; *) echo "::error::$repo: this button downloads no file: $url ($type)"; bad=1 ;; esac
+            done
+          done
+          exit $bad
