@@ -63,14 +63,14 @@ jobs:
         run: |
           case "$APP_ICON" in *.png) icon=source.png ;; *) icon=source.svg ;; esac
           curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location --retry 3 -o "$icon" "$APP_ICON"
-          npx --yes @tauri-apps/cli@2.13.1 icon "$icon"
+          npx --yes --ignore-scripts @tauri-apps/cli@2.13.1 icon "$icon"
           node -e '
             const e = process.env;
             const window = { title: e.APP_NAME, url: e.APP_URL, width: 1200, height: 800 };
             require("fs").writeFileSync("app.json", JSON.stringify({ productName: e.APP_NAME, identifier: e.APP_ID, version: `0.1.${e.GITHUB_RUN_NUMBER}`, app: { windows: [window] } }));
           '
       - name: Build
-        run: npx --yes @tauri-apps/cli@2.13.1 build --config app.json ${{ matrix.args }}
+        run: npx --yes --ignore-scripts @tauri-apps/cli@2.13.1 build --config app.json ${{ matrix.args }}
       - name: Give the files their lasting names
         run: |
           mkdir out
