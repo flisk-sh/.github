@@ -81,6 +81,28 @@ jobs:
             Linux) cp "$root"/appimage/*.AppImage "out/$APP_FILE-Linux.AppImage" && cp "$root"/deb/*.deb "out/$APP_FILE-Linux.deb" ;;
           esac
           ls -l out
+      # Tauri's disk image has no room for a note: make it again with the first-run steps inside.
+      - name: Put the first-run steps into the disk image
+        if: runner.os == 'macOS'
+        run: |
+          mkdir image disk
+          hdiutil attach "out/$APP_FILE-macOS.dmg" -nobrowse -readonly -mountpoint disk
+          ditto "disk/$APP_NAME.app" "image/$APP_NAME.app"
+          hdiutil detach "$PWD/disk" || hdiutil detach "$PWD/disk" -force
+          ln -s /Applications image/Applications
+          printf '%s\n' "The Mac stops this app the first time, because we pay Apple no signing fee. You do this once." \
+            "" \
+            "1. Drag $APP_NAME onto Applications." \
+            "2. Open $APP_NAME from Applications. The Mac says it could not verify it. Press Done, not Move to Bin." \
+            "3. Apple menu, System Settings, Privacy & Security, scroll down, press Open Anyway next to $APP_NAME." \
+            "4. Press Open Anyway again on the warning, and use your password or Touch ID if asked." \
+            "" \
+            "No Open Anyway button? Open the app once more, then look again." \
+            "Or skip all of it after step 1 by pasting this into Terminal:" \
+            "xattr -dr com.apple.quarantine \"/Applications/$APP_NAME.app\"" > "image/Read me first.txt"
+          codesign --verify --deep --strict "image/$APP_NAME.app"
+          rm "out/$APP_FILE-macOS.dmg"
+          hdiutil create -volname "$APP_NAME" -srcfolder image -format UDZO "out/$APP_FILE-macOS.dmg"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-${{ matrix.system }}
@@ -112,5 +134,5 @@ jobs:
           NAME: ${{ inputs.name }}
           TAG: v0.1.${{ github.run_number }}
         run: |
-          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "$NAME ${TAG#v}" --notes "Apps for Mac, Windows and Linux. The systems do not know us yet: on a Mac open it once from System Settings, Privacy and Security; on Windows choose More info, then Run anyway." out/*
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "$NAME ${TAG#v}" --notes "Apps for Mac, Windows and Linux. The systems do not know us yet. Mac: drag the app to Applications, open it, press Done, then System Settings, Privacy & Security, Open Anyway. Windows: More info, then Run anyway." out/*
           gh release edit "$TAG" --draft=false --latest
