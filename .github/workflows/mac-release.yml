@@ -54,6 +54,10 @@ jobs:
           mkdir image
           ditto -x -k "zip/$ASSET" image
           ln -s /Applications image/Applications
+          # We pay no signing fee, so the Mac stops the first opening with only "Done" and "Move to Bin". Say what to do.
+          printf '%s\n' "1. Drag $NAME onto Applications." "2. Open it from Applications." \
+            "3. The Mac says it cannot check the app. Press Done." \
+            "4. Open System Settings, Privacy & Security, scroll down and press Open Anyway." > "image/Read me first.txt"
           hdiutil create -volname "$NAME" -srcfolder image -format UDZO "${ASSET%.zip}.dmg"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
