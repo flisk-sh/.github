@@ -1,0 +1,116 @@
+# Builds a Flisk website as an app for Mac, Windows and Linux, and publishes it with no click by a person. The files keep
+# the same names in every release, so a README button downloads the newest one:
+#   https://github.com/<repo>/releases/latest/download/<file>-macOS.dmg
+#
+#   jobs:
+#     apps:
+#       permissions: { contents: write }
+#       uses: flisk-sh/.github/.github/workflows/web-app.yml@main
+#       with: { name: Flisk Videos, file: Flisk-Videos, id: si.flisk.videos, url: "https://videos.flisk.si/", icon: "https://videos.flisk.si/icon-512.png" }
+#
+# A pull request here that touches web-app/ builds all three, and publishes nothing.
+name: Web app downloads (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      name: { type: string, required: true, description: "The app's name" }
+      file: { type: string, required: true, description: "The start of each file's name" }
+      id: { type: string, required: true, description: "The bundle identifier" }
+      url: { type: string, required: true, description: "The website the app shows" }
+      icon: { type: string, required: true, description: "Address of a square PNG or SVG" }
+  pull_request:
+    paths: ["web-app/**", ".github/workflows/web-app.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build for ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: macOS, runner: macos-15, args: "--target universal-apple-darwin --bundles dmg" }
+          - { system: Windows, runner: windows-2025, args: "--bundles nsis" }
+          - { system: Linux, runner: ubuntu-22.04, args: "--bundles appimage,deb" }
+    env:
+      APP_NAME: ${{ inputs.name || 'Flisk Videos' }}
+      APP_FILE: ${{ inputs.file || 'Flisk-Videos' }}
+      APP_ID: ${{ inputs.id || 'si.flisk.videos' }}
+      APP_URL: ${{ inputs.url || 'https://videos.flisk.si/' }}
+      APP_ICON: ${{ inputs.icon || 'https://videos.flisk.si/icon-512.png' }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: .flisk-app/web-app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The commit of this workflow file itself, so the template always matches it.
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .flisk-app
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Name the app and draw its icons
+        run: |
+          case "$APP_ICON" in *.png) icon=source.png ;; *) icon=source.svg ;; esac
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location --retry 3 -o "$icon" "$APP_ICON"
+          npx --yes --ignore-scripts @tauri-apps/cli@2.13.1 icon "$icon"
+          node -e '
+            const e = process.env;
+            const window = { title: e.APP_NAME, url: e.APP_URL, width: 1200, height: 800 };
+            require("fs").writeFileSync("app.json", JSON.stringify({ productName: e.APP_NAME, identifier: e.APP_ID, version: `0.1.${e.GITHUB_RUN_NUMBER}`, app: { windows: [window] } }));
+          '
+      - name: Build
+        run: npx --yes --ignore-scripts @tauri-apps/cli@2.13.1 build --config app.json ${{ matrix.args }}
+      - name: Give the files their lasting names
+        run: |
+          mkdir out
+          root=target/release/bundle
+          case "$RUNNER_OS" in
+            macOS) cp target/universal-apple-darwin/release/bundle/dmg/*.dmg "out/$APP_FILE-macOS.dmg" ;;
+            Windows) cp "$root"/nsis/*.exe "out/$APP_FILE-Windows.exe" ;;
+            Linux) cp "$root"/appimage/*.AppImage "out/$APP_FILE-Linux.AppImage" && cp "$root"/deb/*.deb "out/$APP_FILE-Linux.deb" ;;
+          esac
+          ls -l out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-${{ matrix.system }}
+          path: .flisk-app/web-app/out/*
+          include-hidden-files: true
+          if-no-files-found: error
+
+  publish:
+    name: Publish the downloads
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: web-app-release-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: app-*
+          path: out
+          merge-multiple: true
+      # A draft first: a release without its files would break every button while they upload.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NAME: ${{ inputs.name }}
+          TAG: v0.1.${{ github.run_number }}
+        run: |
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "$NAME ${TAG#v}" --notes "Apps for Mac, Windows and Linux. The systems do not know us yet: on a Mac open it once from System Settings, Privacy and Security; on Windows choose More info, then Run anyway." out/*
+          gh release edit "$TAG" --draft=false --latest

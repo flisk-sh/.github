@@ -61,7 +61,9 @@ export function publish({ version, name, zip, commit, gh }) {
   // What an earlier run left behind.
   for (const _ of found) gh("release", "delete", tag, "--yes");
   const notes = `docs/releases/${version}.md`;
-  gh("release", "create", tag, "--draft", "--target", commit, "--title", `${name} ${version}`, ...(existsSync(notes) ? ["--notes-file", notes] : ["--generate-notes"]), zip);
+  // The disk image beside the zip (mac-release.yml makes it), for people who drag the app onto Applications.
+  const dmg = zip.replace(/\.zip$/, ".dmg");
+  gh("release", "create", tag, "--draft", "--target", commit, "--title", `${name} ${version}`, ...(existsSync(notes) ? ["--notes-file", notes] : ["--generate-notes"]), zip, ...(dmg !== zip && existsSync(dmg) ? [dmg] : []));
   const asset = JSON.parse(gh("release", "view", tag, "--json", "assets")).assets.find((a) => a.name === basename(zip));
   if (asset?.digest !== `sha256:${sum}`) throw new Error(`GitHub holds another ${basename(zip)} than the one that was built, so ${tag} stays a draft`);
   gh("release", "edit", tag, "--draft=false", "--latest");

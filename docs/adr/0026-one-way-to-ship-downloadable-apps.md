@@ -21,10 +21,10 @@ What there is today (read from each repository on 2027-01-01):
 
 ## Decision
 
-1. **Every product site has a "Get the app" table**: platform, download, notes. It lists only what can be downloaded today.
+1. **Every README has download buttons at the top, and every product site a "Get the app" table.** A button downloads the file in one press. It lists only what can be downloaded today.
 2. **A website becomes an installable web app first** (manifest, icons, install button). One build serves Android, iPhone, Windows, Mac and Linux, with nothing to sign.
 3. **Packages come from one shared release workflow**, the way ADR-0023 releases Mac apps: a merge that changes the app publishes it, with no click.
-4. **Websites that need a file** are wrapped, not rewritten: Trusted Web Activity for the Android APK, [Tauri](https://v2.tauri.app/distribute/) for desktop packages.
+4. **Websites that need a file** are wrapped, not rewritten: [Tauri](https://v2.tauri.app/distribute/) for desktop packages and the Android APK (`web-app/` here).
 5. **Native apps keep their own code.** Browser and Control are not ported by packaging (ADR-0027).
 6. **We never pay.** No Apple, Google or certificate fee. Every platform gets a free way in.
 
