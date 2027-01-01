@@ -131,7 +131,7 @@ jobs:
       - run: |
           bad=0
           for repo in videos chat code control fliskos browser; do
-            urls="$(curl --proto '=https' --fail --silent --show-error "https://raw.githubusercontent.com/flisk-sh/$repo/HEAD/README.md" | grep 'for-the-badge' | grep -oE '\]\(https://[^)]+\)\)?' | grep -oE 'https://[^)]+' | grep -v img.shields.io || true)"
+            urls="$(curl --proto '=https' --fail --silent --show-error "https://raw.githubusercontent.com/flisk-sh/$repo/HEAD/README.md" | grep 'badge/[^)]*-Download-' | grep -oE '\]\(https://[^)]+\)\)?' | grep -oE 'https://[^)]+' | grep -v img.shields.io || true)"
             for url in $urls; do
               type="$(curl --silent --location --output /dev/null --max-time 120 --write-out '%{http_code} %{content_type}' --range 0-0 "$url")"
               case "$type" in 20?\ application/*) echo "ok   $repo $url" ;; *) echo "::error::$repo: this button downloads no file: $url ($type)"; bad=1 ;; esac
